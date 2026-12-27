@@ -21,7 +21,6 @@ const routes = [
   { name: 'experience', hash: '#experience', wait: 500 },
   { name: 'projects', hash: '#portfolio', wait: 1800 },
   { name: 'contact', hash: '#contact', wait: 500 },
-  { name: 'menu', hash: '#menu', wait: 500 },
 ];
 
 const failures = [];
@@ -34,9 +33,9 @@ function fail(message) {
 async function checkMobilePage(page, viewportName, routeName) {
   const state = await page.evaluate(() => {
     const active = document.querySelector('main > section.is-active');
-    const tabbar = document.querySelector('.mobile-tabbar');
-    const topbar = document.querySelector('.mobile-topbar');
-    const targets = [...document.querySelectorAll('.mobile-tabbar a, .mobile-menu-link, .mobile-menu-card, .m-btn, .mobile-brand')]
+    const tabbar = document.querySelector('.mobile-dock');
+    const topbar = document.querySelector('.mobile-header');
+    const targets = [...document.querySelectorAll('.mobile-dock-item, .mobile-menu-btn, .m-btn, .mobile-header-brand, .mobile-footer-top, .contact-write, .contact-tile, .contact-copy-btn')]
       .filter((element) => {
         const rect = element.getBoundingClientRect();
         return rect.width > 0 && rect.height > 0;
@@ -99,6 +98,37 @@ async function captureMobile(browser, url) {
         timeout: 60000,
       });
     }
+
+    await page.locator('#mobileMenuBtn').click();
+    await page.waitForTimeout(600);
+    await page.screenshot({
+      path: path.join(reportsDir, `mobile-${viewport.name}-menu.png`),
+      timeout: 60000,
+    });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+
+    await page.locator('#mobileDockMore').click();
+    await page.waitForTimeout(500);
+    await page.screenshot({
+      path: path.join(reportsDir, `mobile-${viewport.name}-dock-sheet.png`),
+      timeout: 60000,
+    });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+
+    await page.evaluate(() => {
+      window.location.hash = '#contact';
+    });
+    await page.waitForTimeout(600);
+    await page.locator('.contact-write').click();
+    await page.waitForTimeout(600);
+    await page.screenshot({
+      path: path.join(reportsDir, `mobile-${viewport.name}-contact-sheet.png`),
+      timeout: 60000,
+    });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
 
     if (consoleErrors.length) {
       console.log(`${viewport.name} console errors:`, consoleErrors);

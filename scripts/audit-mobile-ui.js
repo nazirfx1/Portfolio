@@ -11,14 +11,13 @@ function fail(message) {
 }
 
 const expected = {
-  home: { screens: ['home'], tab: 'home' },
-  about: { screens: ['about', 'about', 'about'], tab: 'about' },
-  services: { screens: ['services'], tab: 'services' },
-  skills: { screens: ['skills'], tab: 'about' },
-  experience: { screens: ['experience', 'experience'], tab: 'about' },
-  projects: { screens: ['projects'], tab: 'projects' },
-  contact: { screens: ['contact', 'contact'], tab: 'contact' },
-  menu: { screens: ['menu'], tab: '' },
+  home: { screens: ['home'], dock: 'home' },
+  about: { screens: ['about', 'about', 'about'], dock: 'about' },
+  services: { screens: ['services'], dock: 'more' },
+  skills: { screens: ['skills'], dock: 'more' },
+  experience: { screens: ['experience', 'experience'], dock: 'more' },
+  projects: { screens: ['projects'], dock: 'projects' },
+  contact: { screens: ['contact', 'contact'], dock: 'contact' },
 };
 
 const hashes = {
@@ -36,14 +35,15 @@ async function routeState(page) {
   return page.evaluate(() => {
     const activeSections = [...document.querySelectorAll('main > section.is-active')]
       .map((section) => section.dataset.screen || section.id);
-    const activeTab = document.querySelector('.mobile-tabbar a.is-active')?.dataset.tab || '';
+    const activeTab = document.querySelector('.mobile-dock-item[data-dock].is-active')?.dataset.dock
+      || (document.querySelector('.mobile-dock-more.is-active') ? 'more' : '');
     const accordions = [...document.querySelectorAll('.service-card, .skill-card, .timeline-item')]
       .filter((card) => card.closest('main > section.is-active'))
       .map((card) => ({
         type: card.classList.contains('service-card') ? 'service' : card.classList.contains('skill-card') ? 'skill' : 'timeline',
         open: card.classList.contains('is-open'),
       }));
-    const tabbar = document.querySelector('.mobile-tabbar');
+    const tabbar = document.querySelector('.mobile-dock');
     const tabTop = tabbar?.getBoundingClientRect().top ?? 0;
     const sectionBottom = Math.max(0, ...[...document.querySelectorAll('main > section.is-active')]
       .map((section) => section.getBoundingClientRect().bottom));
@@ -64,8 +64,8 @@ async function checkRoute(page, name) {
   if (JSON.stringify(screens) !== JSON.stringify(wantScreens)) {
     fail(`${name}: active screens ${screens.join(',')} expected ${wantScreens.join(',')}`);
   }
-  if (state.activeTab !== want.tab) {
-    fail(`${name}: active tab "${state.activeTab}" expected "${want.tab}"`);
+  if (state.activeTab !== want.dock) {
+    fail(`${name}: active dock "${state.activeTab}" expected "${want.dock}"`);
   }
 
   if (['services', 'skills', 'experience'].includes(name)) {
@@ -144,10 +144,15 @@ async function checkContact(page) {
   });
   await page.waitForTimeout(550);
   const data = await page.evaluate(() => ({
-    call: document.querySelector('.contact-quick a[href^="tel:"]')?.getAttribute('href') || '',
-    email: document.querySelector('.contact-quick a[href^="mailto:"]')?.getAttribute('href') || '',
-    bars: document.querySelectorAll('.language-bars .language-bar').length,
-    metersHidden: getComputedStyle(document.querySelector('.languages-grid')).display === 'none',
+    call: document.querySelector('.contact-tile[href^="tel:"]')?.getAttribute('href') || '',
+    email: document.querySelector('.contact-tile[href^="mailto:"]')?.getAttribute('href') || '',
+    location: document.querySelector('.contact-tile[href*="google.com/maps"]')?.getAttribute('href') || '',
+    website: document.querySelector('.contact-tile[href="https://www.nazirfx1.com/"]')?.getAttribute('href') || '',
+    tiles: document.querySelectorAll('.contact-tile').length,
+    copyButtons: document.querySelectorAll('.contact-copy-btn').length,
+    rings: document.querySelectorAll('.language-meter').length,
+    metersVisible: getComputedStyle(document.querySelector('.languages-grid')).display !== 'none',
+    writeButton: Boolean(document.querySelector('.contact-write')),
     fields: ['name', 'email', 'message'].every((id) => document.getElementById(id)),
   }));
   if (data.call !== 'tel:+252634052826') {
@@ -156,11 +161,32 @@ async function checkContact(page) {
   if (data.email !== 'mailto:nazirfxone@gmail.com') {
     fail(`contact: Email href ${data.email}`);
   }
-  if (data.bars !== 4 || !data.metersHidden) {
-    fail('contact: language bars/meters mobile state incorrect');
+  if (!data.location.includes('Hargeisa') || data.website !== 'https://www.nazirfx1.com/') {
+    fail(`contact: Location/Website tiles incorrect ${data.location} ${data.website}`);
+  }
+  if (data.tiles !== 4 || data.copyButtons !== 2 || data.rings !== 4 || !data.metersVisible || !data.writeButton) {
+    fail(`contact: mobile contact state incorrect ${JSON.stringify(data)}`);
   }
   if (!data.fields) {
     fail('contact: form fields missing');
+  }
+
+  await page.locator('.contact-write').click();
+  await page.waitForTimeout(450);
+  const sheet = await page.evaluate(() => ({
+    open: document.getElementById('contactSheet')?.classList.contains('is-open'),
+    hidden: document.getElementById('contactSheet')?.hidden,
+    formInSheet: Boolean(document.querySelector('#contactSheetBody #contactForm')),
+    sheetClass: document.getElementById('contactForm')?.classList.contains('contact-form-sheet'),
+  }));
+  if (!sheet.open || sheet.hidden || !sheet.formInSheet || !sheet.sheetClass) {
+    fail(`contact: bottom sheet did not open correctly ${JSON.stringify(sheet)}`);
+  }
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(450);
+  const closed = await page.evaluate(() => document.getElementById('contactSheet')?.hidden);
+  if (!closed) {
+    fail('contact: bottom sheet did not close on Escape');
   }
 }
 
@@ -198,6 +224,36 @@ async function main() {
       await checkProjects(page);
       await checkContact(page);
 
+      await page.locator('#mobileDockMore').click();
+      await page.waitForTimeout(400);
+      const dockSheet = await page.evaluate(() => ({
+        open: document.getElementById('mobileDockSheet')?.classList.contains('is-open'),
+        shown: document.getElementById('mobileDockSheet')?.classList.contains('is-shown'),
+        links: document.querySelectorAll('.mobile-dock-sheet-panel a').length,
+      }));
+      if (!dockSheet.open || !dockSheet.shown || dockSheet.links !== 3) {
+        fail(`dock sheet: incorrect state ${JSON.stringify(dockSheet)}`);
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(400);
+
+      await page.locator('#mobileMenuBtn').click();
+      await page.waitForTimeout(600);
+      const drawer = await page.evaluate(() => ({
+        open: document.getElementById('mobileDrawer')?.classList.contains('is-open'),
+        shown: document.getElementById('mobileDrawer')?.classList.contains('is-shown'),
+        links: document.querySelectorAll('.mobile-drawer-nav a').length,
+      }));
+      if (!drawer.open || !drawer.shown || drawer.links !== 9) {
+        fail(`drawer: incorrect state ${JSON.stringify(drawer)}`);
+      }
+      await page.locator('.mobile-drawer-nav a').first().click();
+      await page.waitForTimeout(600);
+      const drawerClosed = await page.evaluate(() => !document.getElementById('mobileDrawer')?.classList.contains('is-open'));
+      if (!drawerClosed) {
+        fail('drawer: did not close after navigation');
+      }
+
       const home = await page.evaluate(() => ({
         picture: getComputedStyle(document.querySelector('.hero-mobile-picture')).display !== 'none',
         frameHidden: getComputedStyle(document.querySelector('.photo-frame')).display === 'none',
@@ -214,13 +270,6 @@ async function main() {
       }));
       if (!homeState.picture || !homeState.frameHidden || homeState.actions !== 2 || homeState.chips !== 3) {
         fail(`home: mobile hero state incorrect ${JSON.stringify(homeState)}`);
-      }
-
-      await page.evaluate(() => { window.location.hash = '#menu'; });
-      await page.waitForTimeout(400);
-      const menuCount = await page.locator('.mobile-menu-card').count();
-      if (menuCount !== 7) {
-        fail(`menu: expected 7 cards, got ${menuCount}`);
       }
 
       if (consoleErrors.length) {

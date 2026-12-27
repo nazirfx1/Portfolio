@@ -97,21 +97,48 @@
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.5-10A6 6 0 0118 8a4.5 4.5 0 011 9H7z"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h9"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1v-9z"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.2 10.8l6.6-3.6M8.2 13.2l6.6 3.6"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   </svg>
 
-  <div class="mobile-topbar">
-    <a class="mobile-brand" href="#home">Abdinasir <span>Ismail</span></a>
-    <a class="mobile-menu-link" href="#menu">Menu</a>
-  </div>
+  <header class="mobile-header mobile-only">
+    <a class="mobile-header-brand" href="#home">
+      <span class="brand-mark mobile-header-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-shield-check"></use></svg>
+      </span>
+      <span class="mobile-header-text">
+        <span class="mobile-header-name">Abdinasir Ismail</span>
+        <span class="mobile-header-screen" id="mobileScreenTitle">Home</span>
+      </span>
+    </a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+      <span class="mobile-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <span class="mobile-header-progress" aria-hidden="true"><i id="mobileScrollProgress"></i></span>
+  </header>
 
-  <nav class="mobile-tabbar" aria-label="Mobile navigation">
-    <span class="mobile-tabbar-indicator" aria-hidden="true"></span>
-    <a href="#home" data-tab="home">Home</a>
-    <a href="#about" data-tab="about">About</a>
-    <a href="#services" data-tab="services">Services</a>
-    <a href="#portfolio" data-tab="projects">Projects</a>
-    <a href="#contact" data-tab="contact">Contact</a>
+  <nav class="mobile-dock mobile-only" aria-label="Mobile navigation">
+    <span class="mobile-dock-indicator" aria-hidden="true"></span>
+    <a class="mobile-dock-item" href="#home" data-dock="home">Home</a>
+    <a class="mobile-dock-item" href="#about" data-dock="about">About</a>
+    <button class="mobile-dock-item mobile-dock-more" id="mobileDockMore" type="button" aria-expanded="false" aria-controls="mobileDockSheet" aria-label="More sections">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-plus"></use></svg>
+    </button>
+    <a class="mobile-dock-item" href="#portfolio" data-dock="projects">Projects</a>
+    <a class="mobile-dock-item" href="#contact" data-dock="contact">Contact</a>
   </nav>
+
+  <div class="mobile-dock-sheet" id="mobileDockSheet">
+    <div class="mobile-overlay-backdrop" data-dock-sheet-close></div>
+    <div class="mobile-dock-sheet-panel" role="dialog" aria-label="More sections">
+      <a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-layers"></use></svg>Services</a>
+      <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-cpu"></use></svg>Skills</a>
+      <a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-briefcase"></use></svg>Experience</a>
+    </div>
+  </div>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -663,12 +690,6 @@
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-languages"></use></svg>Languages</p>
           <h2 class="section-title" id="languages-title"><span class="title-outline">Languages</span> <span class="title-solid">I Speak</span></h2>
         </div>
-        <div class="language-bars mobile-only" aria-label="Language proficiency">
-          <div class="language-bar"><span>Somali</span><b>100%</b><span class="language-bar-track"><i class="w-100" data-percent="100"></i></span></div>
-          <div class="language-bar"><span>English</span><b>95%</b><span class="language-bar-track"><i class="w-95" data-percent="95"></i></span></div>
-          <div class="language-bar"><span>Arabic</span><b>90%</b><span class="language-bar-track"><i class="w-90" data-percent="90"></i></span></div>
-          <div class="language-bar"><span>Bengali</span><b>82%</b><span class="language-bar-track"><i class="w-82" data-percent="82"></i></span></div>
-        </div>
         <div class="languages-grid" data-stagger>
           <div class="language-meter reveal">
             <svg viewBox="0 0 120 120" role="meter" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Somali: 100 percent">
@@ -708,7 +729,7 @@
 
     <section class="section contact-section" id="contact" data-screen="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading reveal contact-in" style="--i:0">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg>Contact</p>
           <h2 class="section-title" id="contact-title"><span class="title-outline">Get In</span> <span class="title-solid">Touch</span></h2>
         </div>
@@ -742,20 +763,23 @@
           </div>
 
           <form class="contact-form reveal" id="contactForm" action="mailto:nazirfxone@gmail.com" method="post" enctype="text/plain" novalidate>
-            <div class="form-field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your name">
-              <span class="field-error" data-error-for="name"></span>
-            </div>
-            <div class="form-field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-              <span class="field-error" data-error-for="email"></span>
-            </div>
-            <div class="form-field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="6" required minlength="10" placeholder="Tell me about your project or question"></textarea>
-              <span class="field-error" data-error-for="message"></span>
+            <div class="sheet-fields">
+              <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your name">
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" required minlength="10" placeholder="Tell me about your project or question"></textarea>
+                <p class="form-count" id="messageCount">0 / 1000</p>
+                <span class="field-error" data-error-for="message"></span>
+              </div>
             </div>
             <button class="btn btn-primary btn-submit" type="submit">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-send"></use></svg>
@@ -764,24 +788,75 @@
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
-      </div>
-    </section>
 
-    <section class="mobile-menu-screen" id="menu" data-screen="menu" aria-labelledby="menu-title">
-      <div class="container">
-        <h2 class="mobile-menu-title" id="menu-title">Menu</h2>
-        <div class="mobile-menu-list">
-          <a class="mobile-menu-card" href="#home"><h3>Home</h3></a>
-          <a class="mobile-menu-card" href="#about"><h3>About</h3></a>
-          <a class="mobile-menu-card" href="#services"><h3>Services</h3></a>
-          <a class="mobile-menu-card" href="#experience"><h3>Experience and education</h3></a>
-          <a class="mobile-menu-card" href="#skills"><h3>Skills</h3></a>
-          <a class="mobile-menu-card" href="#portfolio"><h3>Projects</h3></a>
-          <a class="mobile-menu-card" href="#contact"><h3>Contact</h3></a>
+        <div class="contact-mobile mobile-only">
+          <div class="contact-intro contact-in" style="--i:1">
+            <h3>Let's work together</h3>
+            <p>Have a software, security, infrastructure, or training project in mind? Send a message and I will get back to you.</p>
+          </div>
+
+          <div class="contact-tiles contact-in" style="--i:2" role="group" aria-label="Quick contact actions">
+            <a class="contact-tile" href="tel:+252634052826">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg>
+              <span>Call</span>
+            </a>
+            <a class="contact-tile" href="mailto:nazirfxone@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg>
+              <span>Email</span>
+            </a>
+            <a class="contact-tile" href="https://www.google.com/maps/search/?api=1&amp;query=Hargeisa%2C%20Somalia" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-map-pin"></use></svg>
+              <span>Location</span>
+            </a>
+            <a class="contact-tile" href="https://www.nazirfx1.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-globe"></use></svg>
+              <span>Website</span>
+            </a>
+          </div>
+
+          <div class="contact-copy-rows contact-in" style="--i:3">
+            <div class="contact-copy-row">
+              <span class="contact-copy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg></span>
+              <span class="contact-copy-main">
+                <span class="contact-copy-label">Phone</span>
+                <span class="contact-copy-value">+252 63 4052826</span>
+              </span>
+              <button class="contact-copy-btn" type="button" data-copy="+252634052826">Copy</button>
+            </div>
+            <div class="contact-copy-row">
+              <span class="contact-copy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg></span>
+              <span class="contact-copy-main">
+                <span class="contact-copy-label">Email</span>
+                <span class="contact-copy-value">nazirfxone@gmail.com</span>
+              </span>
+              <button class="contact-copy-btn" type="button" data-copy="nazirfxone@gmail.com">Copy</button>
+            </div>
+          </div>
+
+          <button class="contact-write contact-in" style="--i:4" type="button">Write a message</button>
         </div>
       </div>
     </section>
+
   </main>
+
+  <footer class="mobile-footer mobile-only">
+    <div class="mobile-footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-shield-check"></use></svg>
+      </span>
+      <div>
+        <strong>Abdinasir Ismail</strong>
+        <p>Built with secure, resilient systems in mind.</p>
+      </div>
+    </div>
+    <div class="mobile-footer-social">
+      <a href="tel:+252634052826" aria-label="Call Abdinasir Ismail"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg></a>
+      <a href="mailto:nazirfxone@gmail.com" aria-label="Email Abdinasir Ismail"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg></a>
+      <a href="https://www.nazirfx1.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit website"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-globe"></use></svg></a>
+    </div>
+    <p class="mobile-footer-copy">© <span data-year>2026</span> Abdinasir Ismail. All rights reserved.</p>
+  </footer>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -793,5 +868,55 @@
   <a class="back-to-top" href="#home" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-arrow-up"></use></svg>
   </a>
+
+  <div class="contact-sheet mobile-only" id="contactSheet" role="dialog" aria-modal="true" aria-labelledby="contactSheetTitle" hidden>
+    <div class="contact-sheet-backdrop" data-sheet-close></div>
+    <div class="contact-sheet-panel">
+      <div class="contact-sheet-handle" data-sheet-drag>
+        <span></span>
+      </div>
+      <div class="contact-sheet-head">
+        <h2 id="contactSheetTitle">Write a message</h2>
+        <button class="contact-sheet-close" type="button" data-sheet-close aria-label="Close message form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <div class="contact-sheet-body" id="contactSheetBody"></div>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-overlay-backdrop" data-drawer-close></div>
+    <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="mobile-drawer-head">
+        <a class="mobile-drawer-brand" href="#home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-shield-check"></use></svg>
+          </span>
+          <span>Abdinasir <b>Ismail</b></span>
+        </a>
+        <button class="mobile-drawer-close" type="button" data-drawer-close aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer-nav" aria-label="All sections">
+        <a href="#home" data-drawer-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-home"></use></svg><span>Home</span></a>
+        <a href="#about" data-drawer-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-user"></use></svg><span>About</span></a>
+        <a href="#services" data-drawer-nav="services"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-layers"></use></svg><span>Services</span></a>
+        <a href="#skills" data-drawer-nav="skills"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-cpu"></use></svg><span>Skills</span></a>
+        <a href="#experience" data-drawer-nav="experience"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-briefcase"></use></svg><span>Experience</span></a>
+        <a href="#education" data-drawer-nav="education"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-graduation"></use></svg><span>Education</span></a>
+        <a href="#portfolio" data-drawer-nav="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-code"></use></svg><span>Projects</span></a>
+        <a href="#languages" data-drawer-nav="languages"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-languages"></use></svg><span>Languages</span></a>
+        <a href="#contact" data-drawer-nav="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg><span>Contact</span></a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="assets/cv/cv.pdf" download="Abdinasir-Ismail-CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-download"></use></svg><span>CV</span></a>
+        <a href="tel:+252634052826"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg><span>Call</span></a>
+        <a href="mailto:nazirfxone@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg><span>Email</span></a>
+        <button class="mobile-drawer-share" type="button" data-drawer-share><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-share"></use></svg><span>Share</span></button>
+      </div>
+    </aside>
+  </div>
 </body>
 </html>
