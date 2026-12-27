@@ -3691,6 +3691,13 @@ h3 {
 
   /* Menu drawer */
 
+  body.mobile-ui .mobile-drawer,
+  body.mobile-ui .mobile-dock-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+  }
+
   body.mobile-ui .mobile-drawer.is-open {
     display: block;
   }
