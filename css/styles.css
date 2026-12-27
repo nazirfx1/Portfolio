@@ -2283,3 +2283,855 @@ h3 {
     flex: 1 1 calc(50% - 5px);
   }
 }
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-topbar,
+.mobile-tabbar {
+  display: none;
+}
+
+.mobile-menu-screen {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body.mobile-ui {
+    --bg: #121824;
+    --bg-alt: #121824;
+    --card: #1b2332;
+    --border: #243044;
+    --accent: #2bd46f;
+    --accent-bright: #6ee7a0;
+    --text: #a9b4c4;
+    --heading: #eef2f7;
+    --heading-accent: #2bd46f;
+    --muted: #8f9bad;
+    --ring: rgba(43, 212, 111, 0.18);
+    padding-top: 64px;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    font-size: 14px;
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--heading);
+  }
+
+  body.mobile-ui .container {
+    width: min(var(--max-width), calc(100% - 40px));
+  }
+
+  body.mobile-ui .mobile-topbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: rgba(18, 24, 36, 0.94);
+    border-bottom: 1px solid var(--border);
+    z-index: 70;
+  }
+
+  body.mobile-ui .mobile-brand {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--heading);
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  body.mobile-ui .mobile-brand span {
+    color: var(--accent);
+  }
+
+  body.mobile-ui .mobile-menu-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  body.mobile-ui .mobile-tabbar {
+    display: grid;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    grid-template-columns: repeat(5, 1fr);
+    background: #1b2332;
+    border-top: 1px solid var(--border);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    z-index: 70;
+  }
+
+  body.mobile-ui .mobile-tabbar-indicator {
+    position: absolute;
+    top: 8px;
+    left: 6px;
+    width: calc((100% - 12px) / 5);
+    height: 44px;
+    border-radius: 12px;
+    background: #173a2a;
+    opacity: 0;
+    transform: translateX(0);
+    transition: transform 0.22s ease, opacity 0.22s ease;
+    pointer-events: none;
+  }
+
+  body.mobile-ui .mobile-tabbar a {
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  body.mobile-ui .mobile-tabbar a.is-active {
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  body.mobile-ui .site-header,
+  body.mobile-ui .back-to-top,
+  body.mobile-ui .site-footer,
+  body.mobile-ui .hero-grid,
+  body.mobile-ui .section::before,
+  body.mobile-ui .section::after {
+    display: none;
+  }
+
+  body.mobile-ui main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.mobile-ui main > section {
+    display: none;
+  }
+
+  body.mobile-ui #home { order: 1; }
+  body.mobile-ui #about { order: 2; }
+  body.mobile-ui #counters { order: 3; }
+  body.mobile-ui #why { order: 4; }
+  body.mobile-ui #services { order: 5; }
+  body.mobile-ui #experience { order: 6; }
+  body.mobile-ui #education { order: 7; }
+  body.mobile-ui #skills { order: 8; }
+  body.mobile-ui #portfolio { order: 9; }
+  body.mobile-ui #contact { order: 10; }
+  body.mobile-ui #languages { order: 11; }
+  body.mobile-ui #menu { order: 12; }
+
+  body.mobile-ui main > section.is-active {
+    display: block;
+    padding-top: 10px;
+    padding-bottom: 18px;
+    animation: mobile-screen-in 0.22s ease both;
+  }
+
+  body.mobile-ui .mobile-menu-screen.is-active {
+    animation: mobile-menu-in 0.22s ease both;
+  }
+
+  body.mobile-ui #home.is-active {
+    min-height: auto;
+    padding-top: 14px;
+    padding-bottom: 28px;
+  }
+
+  body.mobile-ui #counters.is-active {
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+
+  body.mobile-ui .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  body.mobile-ui #home.is-active .hero-visual {
+    order: -1;
+    min-height: auto;
+  }
+
+  body.mobile-ui #home.is-active .hero-copy {
+    text-align: left;
+  }
+
+  body.mobile-ui #home.is-active .eyebrow,
+  body.mobile-ui .section-label {
+    display: none;
+  }
+
+  body.mobile-ui #home.is-active .hero-title {
+    font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+    animation: mobile-hero-in 0.35s ease both;
+    animation-delay: 70ms;
+  }
+
+  body.mobile-ui .hero-title-line.hero-anim {
+    white-space: normal;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  body.mobile-ui .hero-anim {
+    opacity: 1;
+    transform: none;
+    animation: mobile-hero-in 0.35s ease both;
+    animation-delay: var(--m-hero-delay, 0ms);
+  }
+
+  body.mobile-ui .hero-visual {
+    --m-hero-delay: 0ms;
+  }
+
+  body.mobile-ui .hero-text {
+    --m-hero-delay: 140ms;
+  }
+
+  body.mobile-ui .hero-actions {
+    --m-hero-delay: 210ms;
+  }
+
+  body.mobile-ui .hero-points {
+    --m-hero-delay: 280ms;
+  }
+
+  body.mobile-ui .hero-mobile-picture.mobile-only {
+    display: block;
+    width: min(100%, calc(42svh * 0.8));
+    aspect-ratio: 4 / 5;
+    height: auto;
+    max-height: 42svh;
+    margin-inline: auto;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #1f3b31;
+  }
+
+  body.mobile-ui .hero-mobile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  body.mobile-ui .hero-title {
+    margin-bottom: 18px;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+  }
+
+  body.mobile-ui .hero-title-line {
+    display: inline;
+    white-space: normal;
+  }
+
+  body.mobile-ui .photo-frame,
+  body.mobile-ui .float-icon {
+    display: none;
+  }
+
+  body.mobile-ui .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  body.mobile-ui .hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  body.mobile-ui .hero-points li {
+    background: #243044;
+    border-radius: 20px;
+    padding: 6px 12px;
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  body.mobile-ui .btn {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  body.mobile-ui .hero-actions .btn {
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  body.mobile-ui .section-title {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  body.mobile-ui .section-heading {
+    margin-bottom: 18px;
+  }
+
+  body.mobile-ui .about-layout,
+  body.mobile-ui .contact-grid,
+  body.mobile-ui .why-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body.mobile-ui .about-visual,
+  body.mobile-ui .about-features,
+  body.mobile-ui .about-bio,
+  body.mobile-ui .why-visual,
+  body.mobile-ui .services-portrait,
+  body.mobile-ui .languages-grid {
+    display: none;
+  }
+
+  body.mobile-ui .about-quick.mobile-only,
+  body.mobile-ui .contact-quick.mobile-only {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 4px;
+  }
+
+  body.mobile-ui .services-cta.mobile-only {
+    display: flex;
+    margin-top: 14px;
+  }
+
+  body.mobile-ui .language-bars.mobile-only {
+    display: block;
+    margin: 4px 0 18px;
+  }
+
+  body.mobile-ui .language-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--heading);
+    font-size: 14px;
+  }
+
+  body.mobile-ui .language-bar b {
+    color: var(--accent);
+  }
+
+  body.mobile-ui .language-bar-track {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 4px;
+    background: #2b364a;
+    overflow: hidden;
+  }
+
+  body.mobile-ui .language-bar-track i {
+    display: block;
+    width: 0;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+
+  body.mobile-ui .m-btn {
+    height: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--accent);
+    color: #08130c;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  body.mobile-ui .m-btn-ghost {
+    background: transparent;
+    color: var(--heading);
+  }
+
+  body.mobile-ui .counters-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0;
+  }
+
+  body.mobile-ui .counter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #1b2332;
+    border: 0;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: none;
+  }
+
+  body.mobile-ui .counter-icon {
+    display: none;
+  }
+
+  body.mobile-ui .counter-number {
+    color: var(--accent);
+    font-size: 28px;
+  }
+
+  body.mobile-ui .counter-label {
+    color: var(--text);
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  body.mobile-ui .services-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  body.mobile-ui .services-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  body.mobile-ui .service-card-offset {
+    margin-top: 0;
+  }
+
+  body.mobile-ui .service-card,
+  body.mobile-ui .skill-card,
+  body.mobile-ui .timeline-item,
+  body.mobile-ui .education-card,
+  body.mobile-ui .about-feature,
+  body.mobile-ui .why-item,
+  body.mobile-ui .contact-info,
+  body.mobile-ui .contact-form {
+    padding: 16px;
+    background: #1b2332;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  body.mobile-ui .project-card {
+    background: #1b2332;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  body.mobile-ui .contact-info h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+
+  body.mobile-ui .contact-list {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  body.mobile-ui .contact-grid {
+    gap: 14px;
+  }
+
+  body.mobile-ui .why-layout {
+    gap: 18px;
+  }
+
+  body.mobile-ui .service-card,
+  body.mobile-ui .skill-card,
+  body.mobile-ui .timeline-item {
+    position: relative;
+    cursor: pointer;
+  }
+
+  body.mobile-ui .service-card::after,
+  body.mobile-ui .skill-card::after,
+  body.mobile-ui .timeline-item::after {
+    content: '+';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: var(--accent);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  body.mobile-ui .service-card.is-open::after,
+  body.mobile-ui .skill-card.is-open::after,
+  body.mobile-ui .timeline-item.is-open::after {
+    content: '–';
+  }
+
+  body.mobile-ui .service-card {
+    padding: 16px;
+  }
+
+  body.mobile-ui .service-icon {
+    display: none;
+  }
+
+  body.mobile-ui .service-card h3,
+  body.mobile-ui .skill-card h3,
+  body.mobile-ui .timeline-card h3,
+  body.mobile-ui .education-card h3 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  body.mobile-ui .service-card > p,
+  body.mobile-ui .skill-card > ul,
+  body.mobile-ui .timeline-card > ul {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+  }
+
+  body.mobile-ui .service-card.is-open > p,
+  body.mobile-ui .skill-card.is-open > ul,
+  body.mobile-ui .timeline-item.is-open .timeline-card > ul {
+    max-height: 720px;
+    opacity: 1;
+  }
+
+  body.mobile-ui .skill-card > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+  }
+
+  body.mobile-ui .skill-card.is-open > ul,
+  body.mobile-ui .timeline-item.is-open .timeline-card > ul {
+    margin-top: 12px;
+  }
+
+  body.mobile-ui .skill-card li {
+    background: #243044;
+    border-radius: 20px;
+    padding: 6px 12px;
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  body.mobile-ui .skills-grid,
+  body.mobile-ui .education-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  body.mobile-ui .timeline {
+    padding-left: 0;
+  }
+
+  body.mobile-ui .timeline-line,
+  body.mobile-ui .timeline-marker {
+    display: none;
+  }
+
+  body.mobile-ui .timeline-item {
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+
+  body.mobile-ui .timeline-card {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  body.mobile-ui .timeline-date,
+  body.mobile-ui .timeline-org {
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  body.mobile-ui .timeline-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  body.mobile-ui .education-card {
+    padding: 16px;
+  }
+
+  body.mobile-ui .portfolio-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  body.mobile-ui .filter-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 20px;
+    background: #243044;
+    color: var(--text);
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+
+  body.mobile-ui .filter-btn.is-active {
+    background: #173a2a;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  body.mobile-ui .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  body.mobile-ui .project-card {
+    overflow: hidden;
+    border-radius: 16px;
+    transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  body.mobile-ui .project-card.filter-enter {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  body.mobile-ui .project-media {
+    height: 140px;
+    aspect-ratio: auto;
+  }
+
+  body.mobile-ui .project-overlay {
+    display: none;
+  }
+
+  body.mobile-ui .project-info {
+    padding: 14px;
+  }
+
+  body.mobile-ui .project-title-row h3 {
+    font-size: 17px;
+  }
+
+  body.mobile-ui .project-desc {
+    font-size: 14px;
+  }
+
+  body.mobile-ui .project-mobile-links.mobile-only {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  body.mobile-ui .project-mobile-links a {
+    min-height: 44px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--accent);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  body.mobile-ui .project-meta {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  body.mobile-ui .contact-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  body.mobile-ui .contact-form input,
+  body.mobile-ui .contact-form textarea {
+    background: #121824;
+    border: 1px solid #33415a;
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--heading);
+  }
+
+  body.mobile-ui .contact-form label {
+    font-size: 13px;
+  }
+
+  body.mobile-ui .mobile-menu-screen.is-active {
+    display: block;
+  }
+
+  body.mobile-ui .mobile-menu-title {
+    margin: 0 0 16px;
+    color: var(--heading);
+    font-family: var(--font-heading);
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  body.mobile-ui .mobile-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  body.mobile-ui .mobile-menu-card {
+    display: block;
+    min-height: 44px;
+    background: #1b2332;
+    border-radius: 16px;
+    padding: 16px;
+    color: var(--heading);
+    text-decoration: none;
+    animation: mobile-menu-item-in 0.22s ease both;
+  }
+
+  body.mobile-ui .mobile-menu-card:nth-child(1) { animation-delay: 0ms; }
+  body.mobile-ui .mobile-menu-card:nth-child(2) { animation-delay: 50ms; }
+  body.mobile-ui .mobile-menu-card:nth-child(3) { animation-delay: 100ms; }
+  body.mobile-ui .mobile-menu-card:nth-child(4) { animation-delay: 150ms; }
+  body.mobile-ui .mobile-menu-card:nth-child(5) { animation-delay: 200ms; }
+  body.mobile-ui .mobile-menu-card:nth-child(6) { animation-delay: 250ms; }
+  body.mobile-ui .mobile-menu-card:nth-child(7) { animation-delay: 300ms; }
+
+  body.mobile-ui .mobile-menu-card h3 {
+    margin: 0;
+    color: var(--heading);
+    font-size: 17px;
+  }
+
+  body.mobile-ui .project-card:hover,
+  body.mobile-ui .project-card:focus-within,
+  body.mobile-ui .service-card:hover,
+  body.mobile-ui .skill-card:hover,
+  body.mobile-ui .education-card:hover,
+  body.mobile-ui .timeline-card:hover,
+  body.mobile-ui .contact-info:hover,
+  body.mobile-ui .about-feature:hover,
+  body.mobile-ui .why-item:hover {
+    transform: none;
+    border-color: var(--border);
+    box-shadow: none;
+  }
+
+  body.mobile-ui .btn:active,
+  body.mobile-ui .m-btn:active,
+  body.mobile-ui .filter-btn:active,
+  body.mobile-ui .mobile-tabbar a:active,
+  body.mobile-ui .mobile-menu-card:active,
+  body.mobile-ui .project-card:active,
+  body.mobile-ui .project-cover-link:active,
+  body.mobile-ui .project-mobile-links a:active,
+  body.mobile-ui .service-card:active,
+  body.mobile-ui .skill-card:active,
+  body.mobile-ui .timeline-item:active,
+  body.mobile-ui .education-card:active,
+  body.mobile-ui .about-feature:active,
+  body.mobile-ui .why-item:active,
+  body.mobile-ui .contact-info:active,
+  body.mobile-ui .contact-form:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes mobile-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mobile-menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.mobile-ui .hero-anim,
+  body.mobile-ui #home.is-active .hero-title,
+  body.mobile-ui main > section.is-active,
+  body.mobile-ui .mobile-menu-screen.is-active,
+  body.mobile-ui .mobile-menu-card,
+  body.mobile-ui .project-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body.mobile-ui .mobile-tabbar-indicator {
+    transition: none;
+  }
+
+  body.mobile-ui .service-card > p,
+  body.mobile-ui .skill-card > ul,
+  body.mobile-ui .timeline-card > ul {
+    transition: none;
+  }
+}

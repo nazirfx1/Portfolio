@@ -28,7 +28,9 @@
   <link rel="manifest" href="assets/icons/site.webmanifest">
 
   <link rel="preload" href="assets/fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 
@@ -97,6 +99,20 @@
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.5-10A6 6 0 0118 8a4.5 4.5 0 011 9H7z"/></symbol>
   </svg>
 
+  <div class="mobile-topbar">
+    <a class="mobile-brand" href="#home">Abdinasir <span>Ismail</span></a>
+    <a class="mobile-menu-link" href="#menu">Menu</a>
+  </div>
+
+  <nav class="mobile-tabbar" aria-label="Mobile navigation">
+    <span class="mobile-tabbar-indicator" aria-hidden="true"></span>
+    <a href="#home" data-tab="home">Home</a>
+    <a href="#about" data-tab="about">About</a>
+    <a href="#services" data-tab="services">Services</a>
+    <a href="#portfolio" data-tab="projects">Projects</a>
+    <a href="#contact" data-tab="contact">Contact</a>
+  </nav>
+
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#home">
@@ -129,7 +145,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <section class="hero" id="home" data-screen="home" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"><div class="hero-grid-lines"></div></div>
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -155,6 +171,9 @@
         </div>
 
         <div class="hero-visual hero-anim" aria-label="Professional portrait and security focus">
+          <div class="hero-mobile-picture mobile-only">
+            <img src="assets/img/about-portrait-mobile.webp" width="600" height="900" alt="Abdinasir Ismail portrait" loading="lazy">
+          </div>
           <div class="photo-frame">
             <img src="assets/img/profile-640.webp" srcset="assets/img/profile-640.webp 640w, assets/img/profile-1024.webp 1024w" sizes="(max-width: 720px) 78vw, 460px" width="1024" height="1206" alt="Abdinasir Ismail, full-stack software and cybersecurity engineer" fetchpriority="high">
           </div>
@@ -178,7 +197,7 @@
       </div>
     </section>
 
-    <section class="section about-section" id="about" aria-labelledby="about-title">
+    <section class="section about-section" id="about" data-screen="about" aria-labelledby="about-title">
       <div class="container about-layout">
         <div class="about-visual reveal">
           <div class="about-photo-wrap">
@@ -228,7 +247,7 @@
       </div>
     </section>
 
-    <section class="counters" aria-label="Professional summary counters">
+    <section class="counters" id="counters" data-screen="about" aria-label="Professional summary counters">
       <div class="container counters-band">
         <div class="counter reveal">
           <span class="counter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-briefcase"></use></svg></span>
@@ -253,7 +272,7 @@
       </div>
     </section>
 
-    <section class="section services-section" id="services" aria-labelledby="services-title">
+    <section class="section services-section" id="services" data-screen="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-heading section-heading-center reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-layers"></use></svg>Services</p>
@@ -303,10 +322,12 @@
             </article>
           </div>
         </div>
+
+        <a class="m-btn mobile-only services-cta" href="#contact">Discuss a project</a>
       </div>
     </section>
 
-    <section class="section why-section" id="why" aria-labelledby="why-title">
+    <section class="section why-section" id="why" data-screen="about" aria-labelledby="why-title">
       <div class="container why-layout">
         <div class="why-copy">
           <div class="section-heading reveal">
@@ -352,10 +373,15 @@
             <circle class="why-node why-node-three" cx="44" cy="132" r="4"></circle>
           </svg>
         </div>
+
+        <div class="about-quick mobile-only">
+          <a class="m-btn m-btn-ghost" href="#experience">Experience</a>
+          <a class="m-btn m-btn-ghost" href="#skills">Skills</a>
+        </div>
       </div>
     </section>
 
-    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+    <section class="section experience-section" id="experience" data-screen="experience" aria-labelledby="experience-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-briefcase"></use></svg>Experience</p>
@@ -431,7 +457,7 @@
       </div>
     </section>
 
-    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+    <section class="section skills-section" id="skills" data-screen="skills" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-cpu"></use></svg>Skills</p>
@@ -470,7 +496,7 @@
       </div>
     </section>
 
-    <section class="section portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+    <section class="section portfolio-section" id="portfolio" data-screen="projects" aria-labelledby="portfolio-title">
       <div class="container">
         <div class="section-heading section-heading-center reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-code"></use></svg>Portfolio</p>
@@ -491,7 +517,7 @@
         <div class="projects-grid" id="projectsGrid" data-stagger>
           <article class="project-card reveal" data-language="Svelte" data-repo="HazarusGPT">
             <div class="project-media">
-              <a class="project-cover-link" href="https://github.com/nazirfx1/HazarusGPT" target="_blank" rel="noopener noreferrer" aria-label="Open HazarusGPT repository"><img src="assets/img/projects/hazarusgpt-cover.svg" alt="HazarusGPT project cover" loading="lazy"></a>
+              <a class="project-cover-link" href="https://github.com/nazirfx1/HazarusGPT" target="_blank" rel="noopener noreferrer" aria-label="Open HazarusGPT repository"><img src="assets/img/projects/hazarusgpt-showcase.webp" alt="HazarusGPT AI workspace showcase" loading="lazy"></a>
               <div class="project-overlay">
                 <h3>HazarusGPT</h3>
                 <p>Self-hosted AI workspace built on Open WebUI with team chat, agents, knowledge bases, MCP tools, automation, billing, and RBAC.</p>
@@ -508,6 +534,10 @@
               </div>
               <p class="project-desc">Self-hosted AI workspace built on Open WebUI, combining team chat, agents, knowledge bases, MCP tools, automation, billing, and RBAC in one deployment.</p>
               <ul class="project-tags"><li>Svelte</li><li>FastAPI</li><li>Self-hosted</li></ul>
+              <div class="project-mobile-links mobile-only">
+                <a data-link="repo" href="https://github.com/nazirfx1/HazarusGPT" target="_blank" rel="noopener noreferrer">Repository</a>
+                <a data-link="home" href="https://hazarus.softlinksolution.org" target="_blank" rel="noopener noreferrer">Live site</a>
+              </div>
               <div class="project-meta">
                 <span class="project-stars" aria-label="1 star">★ 1</span>
                 <time datetime="2026-12-22">Updated Dec 2026</time>
@@ -517,7 +547,7 @@
 
           <article class="project-card reveal" data-language="Python" data-repo="HAZARUS">
             <div class="project-media">
-              <a class="project-cover-link" href="https://github.com/nazirfx1/HAZARUS" target="_blank" rel="noopener noreferrer" aria-label="Open HAZARUS repository"><img src="assets/img/projects/hazarus-cover.svg" alt="HAZARUS project cover" loading="lazy"></a>
+              <a class="project-cover-link" href="https://github.com/nazirfx1/HAZARUS" target="_blank" rel="noopener noreferrer" aria-label="Open HAZARUS repository"><img src="assets/img/projects/hazarus-banner.webp" alt="HAZARUS cybersecurity assessment banner" loading="lazy"></a>
               <div class="project-overlay">
                 <h3>HAZARUS</h3>
                 <p>Modular cybersecurity assessment framework for authorized reconnaissance, vulnerability assessment, network security, and penetration-testing workflows on Parrot Security OS.</p>
@@ -532,6 +562,9 @@
               </div>
               <p class="project-desc">Modular cybersecurity assessment framework for authorized reconnaissance, vulnerability assessment, network security, and penetration-testing workflows on Parrot Security OS.</p>
               <ul class="project-tags"><li>Python</li><li>Security Assessment</li><li>Penetration Testing</li></ul>
+              <div class="project-mobile-links mobile-only">
+                <a data-link="repo" href="https://github.com/nazirfx1/HAZARUS" target="_blank" rel="noopener noreferrer">Repository</a>
+              </div>
               <div class="project-meta">
                 <span class="project-stars" aria-label="1 star">★ 1</span>
                 <time datetime="2026-12-19">Updated Dec 2026</time>
@@ -557,6 +590,9 @@
               </div>
               <p class="project-desc">Community continuation of Autumn-27/AXI: self-hosted, model-agnostic autonomous penetration testing with planner and worker agents, real tool execution, and evidence-backed findings.</p>
               <ul class="project-tags"><li>Go</li><li>Autonomous Pentesting</li><li>Self-hosted</li></ul>
+              <div class="project-mobile-links mobile-only">
+                <a data-link="repo" href="https://github.com/nazirfx1/AXI" target="_blank" rel="noopener noreferrer">Repository</a>
+              </div>
               <div class="project-meta">
                 <span class="project-stars" aria-label="1 star">★ 1</span>
                 <time datetime="2026-12-24">Updated Dec 2026</time>
@@ -582,6 +618,10 @@
               </div>
               <p class="project-desc">Bilingual English/Somali corporate website and progressive web app for Hargeisa HR Solution, covering recruitment services, job listings, and company information.</p>
               <ul class="project-tags"><li>TypeScript</li><li>Next.js</li><li>PWA</li></ul>
+              <div class="project-mobile-links mobile-only">
+                <a data-link="repo" href="https://github.com/nazirfx1/Hargeisa-HR-Solution" target="_blank" rel="noopener noreferrer">Repository</a>
+                <a data-link="home" href="https://hargeisa.softlinksolution.org" target="_blank" rel="noopener noreferrer">Live site</a>
+              </div>
               <div class="project-meta">
                 <span class="project-stars" aria-label="0 stars">★ 0</span>
                 <time datetime="2026-12-23">Updated Dec 2026</time>
@@ -592,7 +632,7 @@
       </div>
     </section>
 
-    <section class="section education-section" id="education" aria-labelledby="education-title">
+    <section class="section education-section" id="education" data-screen="experience" aria-labelledby="education-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-graduation"></use></svg>Education</p>
@@ -617,11 +657,17 @@
       </div>
     </section>
 
-    <section class="section languages-section" id="languages" aria-labelledby="languages-title">
+    <section class="section languages-section" id="languages" data-screen="contact" aria-labelledby="languages-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-languages"></use></svg>Languages</p>
           <h2 class="section-title" id="languages-title"><span class="title-outline">Languages</span> <span class="title-solid">I Speak</span></h2>
+        </div>
+        <div class="language-bars mobile-only" aria-label="Language proficiency">
+          <div class="language-bar"><span>Somali</span><b>100%</b><span class="language-bar-track"><i class="w-100" data-percent="100"></i></span></div>
+          <div class="language-bar"><span>English</span><b>95%</b><span class="language-bar-track"><i class="w-95" data-percent="95"></i></span></div>
+          <div class="language-bar"><span>Arabic</span><b>90%</b><span class="language-bar-track"><i class="w-90" data-percent="90"></i></span></div>
+          <div class="language-bar"><span>Bengali</span><b>82%</b><span class="language-bar-track"><i class="w-82" data-percent="82"></i></span></div>
         </div>
         <div class="languages-grid" data-stagger>
           <div class="language-meter reveal">
@@ -660,7 +706,7 @@
       </div>
     </section>
 
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+    <section class="section contact-section" id="contact" data-screen="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg>Contact</p>
@@ -671,6 +717,10 @@
           <div class="contact-info reveal">
             <h3>Let's work together</h3>
             <p>Have a software, security, infrastructure, or training project in mind? Send a message and I will get back to you.</p>
+            <div class="contact-quick mobile-only">
+              <a class="m-btn" href="tel:+252634052826">Call</a>
+              <a class="m-btn m-btn-ghost" href="mailto:nazirfxone@gmail.com">Email</a>
+            </div>
             <ul class="contact-list">
               <li>
                 <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg></span>
@@ -713,6 +763,21 @@
             </button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="mobile-menu-screen" id="menu" data-screen="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <h2 class="mobile-menu-title" id="menu-title">Menu</h2>
+        <div class="mobile-menu-list">
+          <a class="mobile-menu-card" href="#home"><h3>Home</h3></a>
+          <a class="mobile-menu-card" href="#about"><h3>About</h3></a>
+          <a class="mobile-menu-card" href="#services"><h3>Services</h3></a>
+          <a class="mobile-menu-card" href="#experience"><h3>Experience and education</h3></a>
+          <a class="mobile-menu-card" href="#skills"><h3>Skills</h3></a>
+          <a class="mobile-menu-card" href="#portfolio"><h3>Projects</h3></a>
+          <a class="mobile-menu-card" href="#contact"><h3>Contact</h3></a>
         </div>
       </div>
     </section>
