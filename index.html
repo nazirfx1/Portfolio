@@ -28,7 +28,9 @@
   <link rel="manifest" href="assets/icons/site.webmanifest">
 
   <link rel="preload" href="assets/fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 
@@ -103,6 +105,7 @@
   </div>
 
   <nav class="mobile-tabbar" aria-label="Mobile navigation">
+    <span class="mobile-tabbar-indicator" aria-hidden="true"></span>
     <a href="#home" data-tab="home">Home</a>
     <a href="#about" data-tab="about">About</a>
     <a href="#services" data-tab="services">Services</a>
@@ -169,7 +172,7 @@
 
         <div class="hero-visual hero-anim" aria-label="Professional portrait and security focus">
           <div class="hero-mobile-picture mobile-only">
-            <img src="assets/img/about-portrait.webp" width="900" height="1350" alt="Abdinasir Ismail portrait" loading="lazy">
+            <img src="assets/img/about-portrait-mobile.webp" width="600" height="900" alt="Abdinasir Ismail portrait" loading="lazy">
           </div>
           <div class="photo-frame">
             <img src="assets/img/profile-640.webp" srcset="assets/img/profile-640.webp 640w, assets/img/profile-1024.webp 1024w" sizes="(max-width: 720px) 78vw, 460px" width="1024" height="1206" alt="Abdinasir Ismail, full-stack software and cybersecurity engineer" fetchpriority="high">
@@ -214,11 +217,6 @@
           </div>
 
           <p class="about-intro reveal">I build secure software and test and harden the systems it runs on, from web applications and APIs to servers, networks, and enterprise infrastructure.</p>
-
-          <div class="about-quick mobile-only">
-            <a class="m-btn m-btn-ghost" href="#experience">Experience</a>
-            <a class="m-btn m-btn-ghost" href="#skills">Skills</a>
-          </div>
 
           <div class="about-features" data-stagger>
             <article class="about-feature reveal">
@@ -374,6 +372,11 @@
             <circle class="why-node why-node-two" cx="196" cy="132" r="4"></circle>
             <circle class="why-node why-node-three" cx="44" cy="132" r="4"></circle>
           </svg>
+        </div>
+
+        <div class="about-quick mobile-only">
+          <a class="m-btn m-btn-ghost" href="#experience">Experience</a>
+          <a class="m-btn m-btn-ghost" href="#skills">Skills</a>
         </div>
       </div>
     </section>
@@ -661,10 +664,10 @@
           <h2 class="section-title" id="languages-title"><span class="title-outline">Languages</span> <span class="title-solid">I Speak</span></h2>
         </div>
         <div class="language-bars mobile-only" aria-label="Language proficiency">
-          <div class="language-bar"><span>Somali</span><b>100%</b><span class="language-bar-track"><i class="w-100"></i></span></div>
-          <div class="language-bar"><span>English</span><b>95%</b><span class="language-bar-track"><i class="w-95"></i></span></div>
-          <div class="language-bar"><span>Arabic</span><b>90%</b><span class="language-bar-track"><i class="w-90"></i></span></div>
-          <div class="language-bar"><span>Bengali</span><b>82%</b><span class="language-bar-track"><i class="w-82"></i></span></div>
+          <div class="language-bar"><span>Somali</span><b>100%</b><span class="language-bar-track"><i class="w-100" data-percent="100"></i></span></div>
+          <div class="language-bar"><span>English</span><b>95%</b><span class="language-bar-track"><i class="w-95" data-percent="95"></i></span></div>
+          <div class="language-bar"><span>Arabic</span><b>90%</b><span class="language-bar-track"><i class="w-90" data-percent="90"></i></span></div>
+          <div class="language-bar"><span>Bengali</span><b>82%</b><span class="language-bar-track"><i class="w-82" data-percent="82"></i></span></div>
         </div>
         <div class="languages-grid" data-stagger>
           <div class="language-meter reveal">

@@ -41,7 +41,7 @@ async function checkMobilePage(page, viewportName, routeName) {
         const rect = element.getBoundingClientRect();
         return rect.width > 0 && rect.height > 0;
       })
-      .map((element) => element.getBoundingClientRect().height);
+      .map((element) => Math.round(element.getBoundingClientRect().height * 100) / 100);
     return {
       mobileUi: document.body.classList.contains('mobile-ui'),
       scrollWidth: document.documentElement.scrollWidth,

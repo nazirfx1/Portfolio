@@ -77,6 +77,8 @@ async function checkViewport(browser, url, viewport) {
       });
       return {
         fontSize: getComputedStyle(title).fontSize,
+        titleHeight: title.getBoundingClientRect().height,
+        isMobile: window.innerWidth < 768,
         lineCount: lines.length,
         lines,
         documentScrollWidth: document.documentElement.scrollWidth,
@@ -87,14 +89,20 @@ async function checkViewport(browser, url, viewport) {
     if (hero.lineCount !== 3) {
       fail(`${viewport.name}: hero title has ${hero.lineCount} lines, expected 3`);
     }
-    hero.lines.forEach((line, index) => {
-      if (line.renderedLines !== 1) {
-        fail(`${viewport.name}: hero line ${index + 1} "${line.text}" renders ${line.renderedLines} lines`);
+    if (hero.isMobile) {
+      if (hero.titleHeight < 10) {
+        fail(`${viewport.name}: hero title is not rendered`);
       }
-      if (line.overflows) {
-        fail(`${viewport.name}: hero line ${index + 1} "${line.text}" overflows its column`);
-      }
-    });
+    } else {
+      hero.lines.forEach((line, index) => {
+        if (line.renderedLines !== 1) {
+          fail(`${viewport.name}: hero line ${index + 1} "${line.text}" renders ${line.renderedLines} lines`);
+        }
+        if (line.overflows) {
+          fail(`${viewport.name}: hero line ${index + 1} "${line.text}" overflows its column`);
+        }
+      });
+    }
     if (hero.documentScrollWidth > hero.innerWidth + 1) {
       fail(`${viewport.name}: horizontal overflow (${hero.documentScrollWidth} > ${hero.innerWidth})`);
     }

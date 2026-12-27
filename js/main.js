@@ -23,6 +23,7 @@
   const portfolioStatus = document.getElementById('portfolioStatus');
   const projectsGrid = document.getElementById('projectsGrid');
   const filterButtons = document.querySelectorAll('.filter-btn');
+  const mobileTabIndicator = document.querySelector('.mobile-tabbar-indicator');
   let portfolioLoadStarted = false;
 
   document.querySelectorAll('.hero-anim').forEach((element, index) => {
@@ -258,6 +259,36 @@
     });
   }
 
+  function animateMobileProjectFilter(cards, beforeRects, beforeVisible) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        cards.forEach((card) => {
+          const visible = !card.classList.contains('is-filtered-out');
+          const wasVisible = beforeVisible.get(card);
+          if (visible && wasVisible) {
+            const before = beforeRects.get(card);
+            const after = card.getBoundingClientRect().top;
+            const delta = before - after;
+            if (Math.abs(delta) > 1) {
+              card.style.transition = 'none';
+              card.style.transform = `translateY(${delta}px)`;
+              void card.offsetHeight;
+              card.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
+              requestAnimationFrame(() => {
+                card.style.transform = '';
+              });
+            }
+          } else if (visible && !wasVisible) {
+            card.classList.add('filter-enter');
+            requestAnimationFrame(() => {
+              card.classList.remove('filter-enter');
+            });
+          }
+        });
+      });
+    });
+  }
+
   function initPortfolioFilters() {
     filterButtons.forEach((button) => {
       button.addEventListener('click', () => {
@@ -268,10 +299,18 @@
           item.setAttribute('aria-pressed', String(active));
         });
 
-        document.querySelectorAll('.project-card').forEach((card) => {
+        const cards = [...document.querySelectorAll('.project-card')];
+        const beforeRects = new Map(cards.map((card) => [card, card.getBoundingClientRect().top]));
+        const beforeVisible = new Map(cards.map((card) => [card, !card.classList.contains('is-filtered-out')]));
+
+        cards.forEach((card) => {
           const match = filter === 'all' || card.dataset.language === filter;
           card.classList.toggle('is-filtered-out', !match);
         });
+
+        if (mobileQuery.matches && !reduceMotion) {
+          animateMobileProjectFilter(cards, beforeRects, beforeVisible);
+        }
       });
     });
   }
@@ -699,6 +738,17 @@
       link.classList.toggle('is-active', link.dataset.tab === activeTab);
     });
 
+    if (mobileTabIndicator) {
+      const tabOrder = ['home', 'about', 'services', 'projects', 'contact'];
+      const tabIndex = tabOrder.indexOf(activeTab);
+      if (tabIndex >= 0) {
+        mobileTabIndicator.style.opacity = '1';
+        mobileTabIndicator.style.transform = `translateX(${tabIndex * 100}%)`;
+      } else {
+        mobileTabIndicator.style.opacity = '0';
+      }
+    }
+
     const menuLink = document.querySelector('.mobile-menu-link');
     if (menuLink) {
       menuLink.setAttribute('aria-current', route === 'menu' ? 'page' : 'false');
@@ -723,7 +773,28 @@
     }
     const card = event.currentTarget;
     card.classList.toggle('is-open');
-    card.setAttribute('aria-expanded', String(card.classList.contains('is-open')));
+    updateMobileAccordionState(card);
+  }
+
+  function mobileAccordionBody(card) {
+    if (card.classList.contains('service-card')) {
+      return card.querySelector(':scope > p');
+    }
+    if (card.classList.contains('skill-card')) {
+      return card.querySelector(':scope > ul');
+    }
+    return card.querySelector('.timeline-card > ul');
+  }
+
+  function updateMobileAccordionState(card) {
+    const open = card.classList.contains('is-open');
+    const body = mobileAccordionBody(card);
+    card.setAttribute('aria-expanded', String(open));
+    if (mobileQuery.matches) {
+      body?.setAttribute('aria-hidden', String(!open));
+    } else {
+      body?.removeAttribute('aria-hidden');
+    }
   }
 
   function bindMobileAccordions() {
@@ -755,17 +826,56 @@
           card.removeAttribute('role');
           card.removeAttribute('tabindex');
         }
-        card.setAttribute('aria-expanded', String(card.classList.contains('is-open')));
+        updateMobileAccordionState(card);
       });
       if (isMobile && cards.length && !cards.some((card) => card.classList.contains('is-open'))) {
         cards[0].classList.add('is-open');
-        cards[0].setAttribute('aria-expanded', 'true');
+        updateMobileAccordionState(cards[0]);
       }
     });
   }
 
+  function initMobileLanguageBars() {
+    const track = document.querySelector('.language-bars');
+    const bars = [...document.querySelectorAll('.language-bar-track i')];
+    if (!track || !bars.length) {
+      return;
+    }
+
+    const fillBars = () => {
+      bars.forEach((bar) => {
+        const percent = bar.dataset.percent || bar.className.match(/w-(\d+)/)?.[1] || '100';
+        const target = `${percent}%`;
+        if (reduceMotion) {
+          bar.style.transition = 'none';
+          bar.style.width = target;
+          return;
+        }
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        void bar.offsetHeight;
+        bar.style.transition = 'width 0.6s ease';
+        bar.style.width = target;
+      });
+    };
+
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      fillBars();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        fillBars();
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(track);
+  }
+
   function initMobileUi() {
     bindMobileAccordions();
+    initMobileLanguageBars();
     applyMobileRoute();
   }
 

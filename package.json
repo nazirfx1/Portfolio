@@ -11,7 +11,8 @@
     "lighthouse": "node scripts/run-lighthouse.js",
     "test:layout": "node scripts/check-revision.js",
     "capture:mobile": "node scripts/capture-mobile-screens.js",
-    "audit:mobile": "node scripts/audit-mobile-ui.js"
+    "audit:mobile": "node scripts/audit-mobile-ui.js",
+    "capture:motion": "node scripts/capture-mobile-motion.js"
   },
   "repository": {
     "type": "git",
