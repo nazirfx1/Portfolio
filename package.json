@@ -1,0 +1,28 @@
+{
+  "name": "abdinasir-ismail-portfolio",
+  "version": "1.0.0",
+  "description": "Single-page portfolio for Abdinasir Ismail.",
+  "private": true,
+  "scripts": {
+    "dev": "serve . -l tcp://127.0.0.1:3000 -n -L",
+    "assets": "node scripts/optimize-assets.js",
+    "screenshots": "node scripts/capture-screenshots.js",
+    "record": "node scripts/record-animation.js",
+    "lighthouse": "node scripts/run-lighthouse.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nazirfx1/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/space-grotesk": "^6.0.1",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6"
+  }
+}
