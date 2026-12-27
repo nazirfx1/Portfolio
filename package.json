@@ -12,7 +12,8 @@
     "test:layout": "node scripts/check-revision.js",
     "capture:mobile": "node scripts/capture-mobile-screens.js",
     "audit:mobile": "node scripts/audit-mobile-ui.js",
-    "capture:motion": "node scripts/capture-mobile-motion.js"
+    "capture:motion": "node scripts/capture-mobile-motion.js",
+    "test:cv-api": "node scripts/test-request-cv.js"
   },
   "repository": {
     "type": "git",
@@ -28,5 +29,8 @@
     "playwright-core": "^1.66.1",
     "serve": "^14.2.8",
     "sharp": "^0.35.6"
+  },
+  "dependencies": {
+    "resend": "^6.51.2"
   }
 }
