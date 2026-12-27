@@ -8,7 +8,8 @@
     "assets": "node scripts/optimize-assets.js",
     "screenshots": "node scripts/capture-screenshots.js",
     "record": "node scripts/record-animation.js",
-    "lighthouse": "node scripts/run-lighthouse.js"
+    "lighthouse": "node scripts/run-lighthouse.js",
+    "test:layout": "node scripts/check-revision.js"
   },
   "repository": {
     "type": "git",
