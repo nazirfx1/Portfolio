@@ -132,6 +132,21 @@ To enable Formspree:
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
 ```
 
+## CV request form
+
+Every "Download CV" button opens a modal that collects the visitor's details and emails the CV via Resend. The CV file lives in `private/cv.pdf`, which is bundled into the `api/request-cv.js` serverless function (`includeFiles` in `vercel.json`) and is not publicly reachable — `/private/*` redirects to `/`.
+
+Required environment variables (Vercel → Project → Settings → Environment Variables, or `.env` locally):
+
+- `RESEND_API_KEY` — Resend API key (server only).
+- `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile secret (server only). When unset, verification is skipped (local dev).
+
+The Turnstile **site key** is public by design: set `window.CV_TURNSTILE_SITE_KEY` before `js/cv-request.js` loads, or edit the `TURNSTILE_SITE_KEY` constant in that file. When empty, no widget renders and the server skips verification.
+
+Rate limits are per serverless instance (5 requests/hour per IP, 3/hour per recipient email) plus a honeypot field — enough for this traffic level; move to Upstash/Redis if it grows.
+
+Run the API tests with `npm run test:cv-api`.
+
 ## Deployment
 
 The repository is static and can be imported directly into Vercel with no build step. `vercel.json` supplies security headers and cache revalidation for CSS/JS; `.vercelignore` keeps local-only originals and reports out of the deployment.

@@ -33,6 +33,7 @@
   <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="js/cv-request.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -185,10 +186,10 @@
           <p class="hero-text hero-anim">I build secure software and test and harden the systems it runs on.</p>
           <div class="hero-actions hero-anim">
             <a class="btn btn-primary" href="#contact">Get in Touch</a>
-            <a class="btn btn-secondary" href="assets/cv/cv.pdf" download="Abdinasir-Ismail-CV.pdf">
+            <button class="btn btn-secondary" type="button" data-cv-request>
               <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-download"></use></svg>
               Download CV
-            </a>
+            </button>
           </div>
           <ul class="hero-points hero-anim" aria-label="Focus areas">
             <li>Secure Web Applications</li>
@@ -198,9 +199,6 @@
         </div>
 
         <div class="hero-visual hero-anim" aria-label="Professional portrait and security focus">
-          <div class="hero-mobile-picture mobile-only">
-            <img src="assets/img/about-portrait-mobile.webp" width="600" height="900" alt="Abdinasir Ismail portrait" loading="lazy">
-          </div>
           <div class="photo-frame">
             <img src="assets/img/profile-640.webp" srcset="assets/img/profile-640.webp 640w, assets/img/profile-1024.webp 1024w" sizes="(max-width: 720px) 78vw, 460px" width="1024" height="1206" alt="Abdinasir Ismail, full-stack software and cybersecurity engineer" fetchpriority="high">
           </div>
@@ -911,12 +909,66 @@
         <a href="#contact" data-drawer-nav="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg><span>Contact</span></a>
       </nav>
       <div class="mobile-drawer-actions">
-        <a href="assets/cv/cv.pdf" download="Abdinasir-Ismail-CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-download"></use></svg><span>CV</span></a>
+        <button type="button" data-cv-request><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-download"></use></svg><span>CV</span></button>
         <a href="tel:+252634052826"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg><span>Call</span></a>
         <a href="mailto:nazirfxone@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg><span>Email</span></a>
         <button class="mobile-drawer-share" type="button" data-drawer-share><svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-share"></use></svg><span>Share</span></button>
       </div>
     </aside>
+  </div>
+
+  <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" hidden>
+    <div class="cv-modal-backdrop" data-cv-close></div>
+    <div class="cv-modal-card">
+      <div class="cv-modal-head">
+        <div class="cv-modal-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-shield-check"></use></svg>
+          </span>
+          <span class="cv-modal-brand-text"><strong>Abdinasir Ismail</strong><small>nazirfx1.com</small></span>
+        </div>
+        <button class="cv-modal-close" type="button" data-cv-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <h2 class="cv-modal-title" id="cvModalTitle">Request the CV</h2>
+      <p class="cv-modal-sub">Fill in your details and the CV will arrive by email.</p>
+      <form id="cvRequestForm" novalidate>
+        <div class="form-field">
+          <label for="cvName">Full name</label>
+          <input id="cvName" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name">
+          <span class="field-error" data-error-for="cvName"></span>
+        </div>
+        <div class="form-field">
+          <label for="cvCompany">Company <span class="field-optional">(optional)</span></label>
+          <input id="cvCompany" name="company" type="text" autocomplete="organization" placeholder="Company or organisation">
+          <span class="field-error" data-error-for="cvCompany"></span>
+        </div>
+        <div class="form-field">
+          <label for="cvTitle">Title</label>
+          <input id="cvTitle" name="title" type="text" autocomplete="organization-title" required minlength="2" placeholder="Job title">
+          <span class="field-error" data-error-for="cvTitle"></span>
+        </div>
+        <div class="form-field">
+          <label for="cvEmail">Email</label>
+          <input id="cvEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <span class="field-error" data-error-for="cvEmail"></span>
+        </div>
+        <div class="form-field">
+          <label for="cvPhone">Phone number</label>
+          <input id="cvPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+252 63 405 2826">
+          <span class="field-error" data-error-for="cvPhone"></span>
+        </div>
+        <input class="cv-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cv-turnstile" id="cvTurnstile"></div>
+        <button class="btn btn-primary btn-submit cv-submit" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-send"></use></svg>
+          <span class="cv-submit-text">Send CV</span>
+        </button>
+        <p class="cv-modal-note">These details are shared with me so I can follow up.</p>
+        <p class="form-status cv-modal-status" id="cvModalStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </body>
 </html>
