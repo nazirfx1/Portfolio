@@ -118,6 +118,7 @@
           <li><a href="#services" data-nav="services">Services</a></li>
           <li><a href="#experience" data-nav="experience">Experience</a></li>
           <li><a href="#skills" data-nav="skills">Skills</a></li>
+          <li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li>
           <li><a href="#education" data-nav="education">Education</a></li>
           <li><a href="#contact" data-nav="contact">Contact</a></li>
         </ul>
@@ -178,75 +179,178 @@
     </section>
 
     <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>About Me</p>
-          <h2 class="section-title" id="about-title"><span class="title-outline">About</span> <span class="title-solid">Me</span></h2>
+      <div class="container about-layout">
+        <div class="about-visual reveal">
+          <div class="about-photo-wrap">
+            <div class="about-photo-base" aria-hidden="true"></div>
+            <img class="about-photo" src="assets/img/profile-640.webp" srcset="assets/img/profile-640.webp 640w, assets/img/profile-1024.webp 1024w" sizes="(max-width: 920px) 78vw, 430px" width="1024" height="1206" alt="Abdinasir Ismail, full-stack software and cybersecurity engineer">
+            <div class="about-lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#icon-lock"></use></svg>
+              <span>Secured</span>
+            </div>
+          </div>
         </div>
-        <div class="about-copy reveal">
-          <p>Software and cybersecurity professional with experience in full-stack software development, application security, penetration testing, network security, and enterprise system administration. Skilled in designing secure web applications, backend systems, REST APIs, and mobile applications, as well as conducting security assessments across web, mobile, desktop, and network environments. Experienced in vulnerability identification, security analysis, technical reporting, remediation, Windows Server administration, and cybersecurity training. Committed to developing reliable software solutions and strengthening the security, performance, and resilience of technology infrastructure.</p>
+
+        <div class="about-content">
+          <div class="section-heading reveal">
+            <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>About Me</p>
+            <h2 class="section-title" id="about-title"><span class="title-outline">Know Me</span> <span class="title-solid">More</span></h2>
+          </div>
+
+          <p class="about-intro reveal">I build secure software and test and harden the systems it runs on, from web applications and APIs to servers, networks, and enterprise infrastructure.</p>
+
+          <div class="about-features" data-stagger>
+            <article class="about-feature reveal">
+              <div class="about-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+              <h3>Secure Software</h3>
+              <p>Web applications, REST APIs, database design, and mobile apps built with security in mind.</p>
+            </article>
+            <article class="about-feature reveal">
+              <div class="about-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-crosshair"></use></svg></div>
+              <h3>Security Testing</h3>
+              <p>Authorized web, API, and network penetration testing with technical reporting and remediation guidance.</p>
+            </article>
+            <article class="about-feature about-feature-wide reveal">
+              <div class="about-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg></div>
+              <h3>Reliable Infrastructure</h3>
+              <p>Windows Server administration, virtualization, system hardening, access management, and endpoint protection.</p>
+            </article>
+          </div>
+
+          <div class="about-bio reveal" id="aboutBio">
+            <p id="aboutBioText">Software and cybersecurity professional with experience in full-stack software development, application security, penetration testing, network security, and enterprise system administration. Skilled in designing secure web applications, backend systems, REST APIs, and mobile applications, as well as conducting security assessments across web, mobile, desktop, and network environments. Experienced in vulnerability identification, security analysis, technical reporting, remediation, Windows Server administration, and cybersecurity training. Committed to developing reliable software solutions and strengthening the security, performance, and resilience of technology infrastructure.</p>
+            <button class="btn btn-secondary about-readmore" id="aboutReadMore" type="button" aria-expanded="false" aria-controls="aboutBio">
+              <span>Read more</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="counters" aria-label="Professional summary counters">
-      <div class="container counters-grid">
+      <div class="container counters-band">
         <div class="counter reveal">
+          <span class="counter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-briefcase"></use></svg></span>
           <strong class="counter-number" data-count="4">4</strong>
-          <span>Professional Roles</span>
+          <span class="counter-label">Professional Roles</span>
         </div>
         <div class="counter reveal">
+          <span class="counter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-graduation"></use></svg></span>
           <strong class="counter-number" data-count="2">2</strong>
-          <span>University Degrees</span>
+          <span class="counter-label">University Degrees</span>
         </div>
         <div class="counter reveal">
+          <span class="counter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-languages"></use></svg></span>
           <strong class="counter-number" data-count="4">4</strong>
-          <span>Languages</span>
+          <span class="counter-label">Languages</span>
         </div>
         <div class="counter reveal">
+          <span class="counter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-layers"></use></svg></span>
           <strong class="counter-number" data-count="7">7</strong>
-          <span>Core Skill Domains</span>
+          <span class="counter-label">Core Skill Domains</span>
         </div>
       </div>
     </section>
 
     <section class="section services-section" id="services" aria-labelledby="services-title">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading section-heading-center reveal">
           <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers"></use></svg>Services</p>
-          <h2 class="section-title" id="services-title"><span class="title-outline">What</span> <span class="title-solid">I Do</span></h2>
+          <h2 class="section-title" id="services-title"><span class="title-outline">Services</span> <span class="title-solid">I Provide</span></h2>
         </div>
-        <div class="services-grid" data-stagger>
-          <article class="service-card reveal">
-            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-code"></use></svg></div>
-            <h3>Full-Stack &amp; Backend Development</h3>
-            <p>Build and maintain secure web applications, backend systems, REST APIs, and database architectures across frontend and backend technologies.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield-check"></use></svg></div>
-            <h3>Web, Mobile &amp; API Security</h3>
-            <p>Assess web, mobile, and API security across authentication, access control, and OWASP Top 10 risks.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-network"></use></svg></div>
-            <h3>Network Security &amp; Infrastructure</h3>
-            <p>Administer and monitor network connectivity, infrastructure services, virtualization, and security controls.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-crosshair"></use></svg></div>
-            <h3>Penetration Testing &amp; Ethical Hacking</h3>
-            <p>Conduct authorized application and network penetration testing using automated tools and manual testing techniques.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-activity"></use></svg></div>
-            <h3>Vulnerability Management &amp; Remediation</h3>
-            <p>Identify, validate, analyze, and report vulnerabilities with actionable remediation recommendations.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg></div>
-            <h3>Server Administration &amp; Hardening</h3>
-            <p>Administer Windows Server environments and implement hardening, access management, and endpoint protection.</p>
-          </article>
+
+        <div class="services-layout">
+          <div class="services-column services-column-left" data-stagger>
+            <article class="service-card reveal">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+              <h3>Full-Stack &amp; Backend Development</h3>
+              <p>Build secure web applications, backend systems, REST APIs, and database architectures.</p>
+            </article>
+            <article class="service-card service-card-offset reveal">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield-check"></use></svg></div>
+              <h3>Web, Mobile &amp; API Security</h3>
+              <p>Assess web, mobile, and API security across authentication, access control, and OWASP Top 10 risks.</p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-crosshair"></use></svg></div>
+              <h3>Penetration Testing &amp; Ethical Hacking</h3>
+              <p>Conduct authorized application and network penetration testing with automated tools and manual techniques.</p>
+            </article>
+          </div>
+
+          <div class="services-portrait reveal" aria-label="Abdinasir Ismail portrait">
+            <div class="portrait-ring portrait-ring-outer" aria-hidden="true"></div>
+            <div class="portrait-ring portrait-ring-inner" aria-hidden="true"></div>
+            <img src="assets/img/profile-640.webp" srcset="assets/img/profile-640.webp 640w, assets/img/profile-1024.webp 1024w" sizes="(max-width: 920px) 62vw, 320px" width="1024" height="1206" alt="Abdinasir Ismail">
+          </div>
+
+          <div class="services-column services-column-right" data-stagger>
+            <article class="service-card reveal">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-network"></use></svg></div>
+              <h3>Network Security &amp; Infrastructure</h3>
+              <p>Administer and monitor network connectivity, infrastructure services, virtualization, and security controls.</p>
+            </article>
+            <article class="service-card service-card-offset reveal">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-activity"></use></svg></div>
+              <h3>Vulnerability Management &amp; Remediation</h3>
+              <p>Identify, validate, analyze, and report vulnerabilities with actionable remediation recommendations.</p>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg></div>
+              <h3>Server Administration &amp; Hardening</h3>
+              <p>Administer Windows Server environments with hardening, access management, and endpoint protection.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-section" id="why" aria-labelledby="why-title">
+      <div class="container why-layout">
+        <div class="why-copy">
+          <div class="section-heading reveal">
+            <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield-check"></use></svg>Why Choose Me</p>
+            <h2 class="section-title" id="why-title"><span class="title-outline">Security Built In,</span> <span class="title-solid">From Code to Infrastructure</span></h2>
+          </div>
+          <p class="why-intro reveal">I work across the full security lifecycle: designing and building software, testing it for weaknesses, and hardening the infrastructure that keeps it running.</p>
+          <ul class="why-list" data-stagger>
+            <li class="why-item reveal">
+              <span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield-check"></use></svg></span>
+              <div>
+                <h3>Both sides of security</h3>
+                <p>Builds applications and tests them.</p>
+              </div>
+            </li>
+            <li class="why-item reveal">
+              <span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg></span>
+              <div>
+                <h3>Infrastructure experience</h3>
+                <p>Banking systems, servers, and ATM infrastructure at IBS Bank.</p>
+              </div>
+            </li>
+            <li class="why-item reveal">
+              <span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-graduation"></use></svg></span>
+              <div>
+                <h3>Formal training</h3>
+                <p>Master's degree in Cyber Security.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="why-visual reveal" aria-hidden="true">
+          <svg class="why-shield" viewBox="0 0 240 240" focusable="false">
+            <circle class="why-pulse" cx="120" cy="120" r="88"></circle>
+            <circle class="why-ring why-ring-outer" cx="120" cy="120" r="96"></circle>
+            <circle class="why-ring why-ring-mid" cx="120" cy="120" r="76"></circle>
+            <circle class="why-ring why-ring-inner" cx="120" cy="120" r="56"></circle>
+            <path class="why-shield-path" d="M120 42l58 24v50c0 42-25 72-58 86-33-14-58-44-58-86V66l58-24z"></path>
+            <path class="why-check" d="M94 122l18 18 36-40"></path>
+            <circle class="why-node why-node-one" cx="120" cy="24" r="4"></circle>
+            <circle class="why-node why-node-two" cx="196" cy="132" r="4"></circle>
+            <circle class="why-node why-node-three" cx="44" cy="132" r="4"></circle>
+          </svg>
         </div>
       </div>
     </section>
@@ -361,6 +465,128 @@
           <article class="skill-card reveal">
             <h3>Security Tools</h3>
             <ul><li>Nmap</li><li>Wireshark</li><li>Monitoring &amp; Performance Tools</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-heading section-heading-center reveal">
+          <p class="section-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-code"></use></svg>Portfolio</p>
+          <h2 class="section-title" id="portfolio-title"><span class="title-outline">Recent</span> <span class="title-solid">Projects</span></h2>
+        </div>
+
+        <div class="portfolio-controls reveal">
+          <div class="portfolio-filters" role="group" aria-label="Filter projects by language">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="Svelte" aria-pressed="false">Svelte</button>
+            <button class="filter-btn" type="button" data-filter="Python" aria-pressed="false">Python</button>
+            <button class="filter-btn" type="button" data-filter="Go" aria-pressed="false">Go</button>
+            <button class="filter-btn" type="button" data-filter="TypeScript" aria-pressed="false">TypeScript</button>
+          </div>
+          <p class="portfolio-status" id="portfolioStatus" role="status" aria-live="polite">Showing saved project details.</p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid" data-stagger>
+          <article class="project-card reveal" data-language="Svelte" data-repo="HazarusGPT">
+            <div class="project-media">
+              <a class="project-cover-link" href="https://github.com/nazirfx1/HazarusGPT" target="_blank" rel="noopener noreferrer" aria-label="Open HazarusGPT repository"><img src="assets/img/projects/hazarusgpt-cover.svg" alt="HazarusGPT project cover" loading="lazy"></a>
+              <div class="project-overlay">
+                <h3>HazarusGPT</h3>
+                <p>Self-hosted AI workspace built on Open WebUI with team chat, agents, knowledge bases, MCP tools, automation, billing, and RBAC.</p>
+                <div class="project-overlay-actions">
+                  <a href="https://github.com/nazirfx1/HazarusGPT" target="_blank" rel="noopener noreferrer">Repository</a>
+                  <a href="https://hazarus.softlinksolution.org" target="_blank" rel="noopener noreferrer">Live site</a>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>HazarusGPT</h3>
+                <span class="project-badge">Built on Open WebUI</span>
+              </div>
+              <p class="project-desc">Self-hosted AI workspace built on Open WebUI, combining team chat, agents, knowledge bases, MCP tools, automation, billing, and RBAC in one deployment.</p>
+              <ul class="project-tags"><li>Svelte</li><li>FastAPI</li><li>Self-hosted</li></ul>
+              <div class="project-meta">
+                <span class="project-stars" aria-label="1 star">★ 1</span>
+                <time datetime="2026-12-22">Updated Dec 2026</time>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-language="Python" data-repo="HAZARUS">
+            <div class="project-media">
+              <a class="project-cover-link" href="https://github.com/nazirfx1/HAZARUS" target="_blank" rel="noopener noreferrer" aria-label="Open HAZARUS repository"><img src="assets/img/projects/hazarus-cover.svg" alt="HAZARUS project cover" loading="lazy"></a>
+              <div class="project-overlay">
+                <h3>HAZARUS</h3>
+                <p>Modular cybersecurity assessment framework for authorized reconnaissance, vulnerability assessment, network security, and penetration-testing workflows on Parrot Security OS.</p>
+                <div class="project-overlay-actions">
+                  <a href="https://github.com/nazirfx1/HAZARUS" target="_blank" rel="noopener noreferrer">Repository</a>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>HAZARUS</h3>
+              </div>
+              <p class="project-desc">Modular cybersecurity assessment framework for authorized reconnaissance, vulnerability assessment, network security, and penetration-testing workflows on Parrot Security OS.</p>
+              <ul class="project-tags"><li>Python</li><li>Security Assessment</li><li>Penetration Testing</li></ul>
+              <div class="project-meta">
+                <span class="project-stars" aria-label="1 star">★ 1</span>
+                <time datetime="2026-12-19">Updated Dec 2026</time>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-language="Go" data-repo="AXI">
+            <div class="project-media">
+              <a class="project-cover-link" href="https://github.com/nazirfx1/AXI" target="_blank" rel="noopener noreferrer" aria-label="Open AXI repository"><img src="assets/img/projects/axi-agents.webp" alt="AXI autonomous pentesting agents screenshot" loading="lazy"></a>
+              <div class="project-overlay">
+                <h3>AXI</h3>
+                <p>Community continuation of Autumn-27/AXI: self-hosted, model-agnostic autonomous penetration testing with planner and worker agents, real tool execution, and evidence-backed findings.</p>
+                <div class="project-overlay-actions">
+                  <a href="https://github.com/nazirfx1/AXI" target="_blank" rel="noopener noreferrer">Repository</a>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>AXI</h3>
+                <span class="project-badge">Community continuation</span>
+              </div>
+              <p class="project-desc">Community continuation of Autumn-27/AXI: self-hosted, model-agnostic autonomous penetration testing with planner and worker agents, real tool execution, and evidence-backed findings.</p>
+              <ul class="project-tags"><li>Go</li><li>Autonomous Pentesting</li><li>Self-hosted</li></ul>
+              <div class="project-meta">
+                <span class="project-stars" aria-label="1 star">★ 1</span>
+                <time datetime="2026-12-24">Updated Dec 2026</time>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-language="TypeScript" data-repo="Hargeisa-HR-Solution">
+            <div class="project-media">
+              <a class="project-cover-link" href="https://github.com/nazirfx1/Hargeisa-HR-Solution" target="_blank" rel="noopener noreferrer" aria-label="Open Hargeisa HR Solution repository"><img src="assets/img/projects/hargeisa-homepage.webp" alt="Hargeisa HR Solution homepage screenshot" loading="lazy"></a>
+              <div class="project-overlay">
+                <h3>Hargeisa HR Solution</h3>
+                <p>Bilingual English/Somali corporate website and progressive web app for recruitment services, job listings, and company information.</p>
+                <div class="project-overlay-actions">
+                  <a href="https://github.com/nazirfx1/Hargeisa-HR-Solution" target="_blank" rel="noopener noreferrer">Repository</a>
+                  <a href="https://hargeisa.softlinksolution.org" target="_blank" rel="noopener noreferrer">Live site</a>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>Hargeisa HR Solution</h3>
+              </div>
+              <p class="project-desc">Bilingual English/Somali corporate website and progressive web app for Hargeisa HR Solution, covering recruitment services, job listings, and company information.</p>
+              <ul class="project-tags"><li>TypeScript</li><li>Next.js</li><li>PWA</li></ul>
+              <div class="project-meta">
+                <span class="project-stars" aria-label="0 stars">★ 0</span>
+                <time datetime="2026-12-23">Updated Dec 2026</time>
+              </div>
+            </div>
           </article>
         </div>
       </div>

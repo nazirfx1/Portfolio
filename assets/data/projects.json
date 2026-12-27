@@ -1,0 +1,65 @@
+{
+  "repos": [
+    {
+      "repo": "HazarusGPT",
+      "title": "HazarusGPT",
+      "description": "Self-hosted AI workspace built on Open WebUI, combining team chat, agents, knowledge bases, MCP tools, automation, billing, and RBAC in one deployment.",
+      "language": "Svelte",
+      "topics": ["AI workspace", "Open WebUI", "SvelteKit", "FastAPI", "self-hosted"],
+      "stars": 1,
+      "updated_at": "2026-12-22T17:46:40Z",
+      "html_url": "https://github.com/nazirfx1/HazarusGPT",
+      "homepage": "https://hazarus.softlinksolution.org",
+      "cover": "assets/img/projects/hazarusgpt-cover.svg",
+      "note": "Built on Open WebUI",
+      "license": "Open WebUI License",
+      "fork": false
+    },
+    {
+      "repo": "HAZARUS",
+      "title": "HAZARUS",
+      "description": "Modular cybersecurity assessment framework for authorized reconnaissance, vulnerability assessment, network security, and penetration-testing workflows on Parrot Security OS.",
+      "language": "Python",
+      "topics": ["cybersecurity", "network-security", "penetration-testing", "python", "security-assessment", "vulnerability-assessment"],
+      "stars": 1,
+      "updated_at": "2026-12-19T09:51:55Z",
+      "html_url": "https://github.com/nazirfx1/HAZARUS",
+      "homepage": null,
+      "cover": "assets/img/projects/hazarus-cover.svg",
+      "note": null,
+      "license": null,
+      "fork": false
+    },
+    {
+      "repo": "AXI",
+      "title": "AXI",
+      "description": "Community continuation of Autumn-27/AXI: self-hosted, model-agnostic autonomous penetration testing with planner and worker agents, real tool execution, and evidence-backed findings.",
+      "language": "Go",
+      "topics": ["autonomous pentesting", "AI security", "Go", "self-hosted", "evidence-backed findings"],
+      "stars": 1,
+      "updated_at": "2026-12-24T12:35:34Z",
+      "html_url": "https://github.com/nazirfx1/AXI",
+      "homepage": null,
+      "cover": "assets/img/projects/axi-agents.webp",
+      "note": "Fork / community continuation of Autumn-27/AXI",
+      "license": "AGPL-3.0",
+      "fork": true
+    },
+    {
+      "repo": "Hargeisa-HR-Solution",
+      "title": "Hargeisa HR Solution",
+      "description": "Bilingual English/Somali corporate website and progressive web app for Hargeisa HR Solution, covering recruitment services, job listings, and company information.",
+      "language": "TypeScript",
+      "topics": ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA", "bilingual"],
+      "stars": 0,
+      "updated_at": "2026-12-23T20:39:55Z",
+      "html_url": "https://github.com/nazirfx1/Hargeisa-HR-Solution",
+      "homepage": "https://hargeisa.softlinksolution.org",
+      "cover": "assets/img/projects/hargeisa-homepage.webp",
+      "preferSavedDescription": true,
+      "note": null,
+      "license": null,
+      "fork": false
+    }
+  ]
+}

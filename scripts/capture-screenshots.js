@@ -15,7 +15,7 @@ const viewports = [
 ];
 
 async function revealAll(page) {
-  for (const selector of ['#about', '#services', '#experience', '#skills', '#education', '#languages', '#contact']) {
+  for (const selector of ['#about', '#services', '#why', '#experience', '#skills', '#portfolio', '#education', '#languages', '#contact']) {
     await page.evaluate((target) => {
       document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, selector);
@@ -56,11 +56,11 @@ async function main() {
         await page.goto(url, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts?.ready);
         await page.waitForTimeout(1100);
-        await page.screenshot({ path: path.join(reportsDir, `${viewport.name}-hero.png`) });
+        await page.screenshot({ path: path.join(reportsDir, `${viewport.name}-hero.png`), timeout: 60000 });
 
         await revealAll(page);
         await page.waitForTimeout(500);
-        await page.screenshot({ path: path.join(reportsDir, `${viewport.name}-full.png`), fullPage: true });
+        await page.screenshot({ path: path.join(reportsDir, `${viewport.name}-full.png`), fullPage: true, timeout: 60000 });
 
         if (consoleErrors.length) {
           console.log(`${viewport.name} console errors:`, consoleErrors);

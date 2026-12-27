@@ -40,8 +40,10 @@ async function main() {
     for (const selector of [
       '#about',
       '#services',
+      '#why',
       '#experience',
       '#skills',
+      '#portfolio',
       '#education',
       '#languages',
       '#contact',

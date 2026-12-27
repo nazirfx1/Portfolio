@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
@@ -48,6 +49,23 @@ async function main() {
     }])
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(path.join(img, 'og.jpg'));
+
+  const srcProjects = path.join(src, 'projects');
+  const imgProjects = path.join(img, 'projects');
+  fs.mkdirSync(imgProjects, { recursive: true });
+
+  if (fs.existsSync(srcProjects)) {
+    for (const file of fs.readdirSync(srcProjects)) {
+      if (!/\.(png|jpe?g|webp)$/i.test(file)) {
+        continue;
+      }
+      const name = path.parse(file).name;
+      await sharp(path.join(srcProjects, file))
+        .resize({ width: 1200, withoutEnlargement: true })
+        .webp({ quality: 84, effort: 6 })
+        .toFile(path.join(imgProjects, `${name}.webp`));
+    }
+  }
 }
 
 main().catch((error) => {
