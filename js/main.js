@@ -23,6 +23,7 @@
   const portfolioStatus = document.getElementById('portfolioStatus');
   const projectsGrid = document.getElementById('projectsGrid');
   const filterButtons = document.querySelectorAll('.filter-btn');
+  let portfolioLoadStarted = false;
 
   document.querySelectorAll('.hero-anim').forEach((element, index) => {
     element.style.setProperty('--hero-delay', `${Math.min(index, 8) * 85}ms`);
@@ -408,6 +409,21 @@
         actions.appendChild(link);
       }
     }
+
+    const mobileRepoLink = card.querySelector('.project-mobile-links a[data-link="repo"]');
+    if (mobileRepoLink) {
+      mobileRepoLink.href = data.html_url;
+    }
+
+    const mobileHomeLink = card.querySelector('.project-mobile-links a[data-link="home"]');
+    if (mobileHomeLink) {
+      if (data.homepage) {
+        mobileHomeLink.href = data.homepage;
+        mobileHomeLink.hidden = false;
+      } else {
+        mobileHomeLink.hidden = true;
+      }
+    }
   }
 
   async function fetchRepoDetails(repo) {
@@ -510,6 +526,14 @@
     } else {
       setPortfolioStatus('Some project details are unavailable; showing saved project details.');
     }
+  }
+
+  function requestPortfolioProjects() {
+    if (portfolioLoadStarted) {
+      return;
+    }
+    portfolioLoadStarted = true;
+    loadPortfolioProjects();
   }
 
   function setFieldError(input, message = '') {
@@ -620,12 +644,149 @@
     }
   });
 
+  const mobileQuery = window.matchMedia('(max-width: 767px)');
+  const mobileRouteMap = {
+    home: 'home',
+    about: 'about',
+    counters: 'about',
+    why: 'about',
+    services: 'services',
+    skills: 'skills',
+    experience: 'experience',
+    education: 'experience',
+    portfolio: 'projects',
+    languages: 'contact',
+    contact: 'contact',
+    menu: 'menu',
+  };
+  const accordionGroups = [
+    '.services-layout .service-card',
+    '.skills-grid .skill-card',
+    '.experience-section .timeline-item',
+  ];
+
+  function mobileRouteFromHash() {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0]);
+    return mobileRouteMap[hash] || 'home';
+  }
+
+  function mobileTabForRoute(route) {
+    if (route === 'about' || route === 'skills' || route === 'experience') {
+      return 'about';
+    }
+    if (route === 'projects') {
+      return 'projects';
+    }
+    return route === 'home' || route === 'services' || route === 'contact' ? route : '';
+  }
+
+  function applyMobileRoute() {
+    if (!mobileQuery.matches) {
+      document.body.classList.remove('mobile-ui');
+      return;
+    }
+
+    document.body.classList.add('mobile-ui');
+    const route = mobileRouteFromHash();
+
+    document.querySelectorAll('main > section').forEach((section) => {
+      const screen = section.dataset.screen || mobileRouteMap[section.id] || section.id;
+      section.classList.toggle('is-active', screen === route);
+    });
+
+    const activeTab = mobileTabForRoute(route);
+    document.querySelectorAll('.mobile-tabbar a').forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.tab === activeTab);
+    });
+
+    const menuLink = document.querySelector('.mobile-menu-link');
+    if (menuLink) {
+      menuLink.setAttribute('aria-current', route === 'menu' ? 'page' : 'false');
+    }
+
+    window.scrollTo(0, 0);
+    syncMobileAccordions();
+    if (route === 'projects') {
+      requestPortfolioProjects();
+    }
+  }
+
+  function toggleMobileAccordion(event) {
+    if (!mobileQuery.matches) {
+      return;
+    }
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') {
+      return;
+    }
+    if (event.type === 'keydown') {
+      event.preventDefault();
+    }
+    const card = event.currentTarget;
+    card.classList.toggle('is-open');
+    card.setAttribute('aria-expanded', String(card.classList.contains('is-open')));
+  }
+
+  function bindMobileAccordions() {
+    accordionGroups.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((card) => {
+        if (card.dataset.accordionBound) {
+          return;
+        }
+        card.dataset.accordionBound = 'true';
+        card.addEventListener('click', toggleMobileAccordion);
+        card.addEventListener('keydown', toggleMobileAccordion);
+      });
+    });
+  }
+
+  function syncMobileAccordions() {
+    const isMobile = mobileQuery.matches;
+    accordionGroups.forEach((selector) => {
+      const cards = [...document.querySelectorAll(selector)];
+      cards.forEach((card) => {
+        if (isMobile) {
+          if (!card.classList.contains('mobile-accordion')) {
+            card.classList.add('mobile-accordion');
+            card.setAttribute('role', 'button');
+            card.tabIndex = 0;
+          }
+        } else {
+          card.classList.remove('mobile-accordion');
+          card.removeAttribute('role');
+          card.removeAttribute('tabindex');
+        }
+        card.setAttribute('aria-expanded', String(card.classList.contains('is-open')));
+      });
+      if (isMobile && cards.length && !cards.some((card) => card.classList.contains('is-open'))) {
+        cards[0].classList.add('is-open');
+        cards[0].setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  function initMobileUi() {
+    bindMobileAccordions();
+    applyMobileRoute();
+  }
+
+  mobileQuery.addEventListener('change', applyMobileRoute);
+  window.addEventListener('hashchange', applyMobileRoute);
+  window.addEventListener('resize', syncMobileAccordions);
+
   initAboutReadMore();
   initPortfolioFilters();
+  initMobileUi();
 
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => loadPortfolioProjects(), { timeout: 2000 });
+  if (projectsGrid && 'IntersectionObserver' in window) {
+    const portfolioSection = document.getElementById('portfolio') || projectsGrid;
+    const portfolioObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        requestPortfolioProjects();
+        portfolioObserver.disconnect();
+      }
+    }, { rootMargin: '200px 0px' });
+    portfolioObserver.observe(portfolioSection);
   } else {
-    window.setTimeout(loadPortfolioProjects, 250);
+    requestPortfolioProjects();
   }
 })();

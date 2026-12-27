@@ -9,7 +9,9 @@
     "screenshots": "node scripts/capture-screenshots.js",
     "record": "node scripts/record-animation.js",
     "lighthouse": "node scripts/run-lighthouse.js",
-    "test:layout": "node scripts/check-revision.js"
+    "test:layout": "node scripts/check-revision.js",
+    "capture:mobile": "node scripts/capture-mobile-screens.js",
+    "audit:mobile": "node scripts/audit-mobile-ui.js"
   },
   "repository": {
     "type": "git",

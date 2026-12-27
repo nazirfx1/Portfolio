@@ -99,22 +99,24 @@ async function checkViewport(browser, url, viewport) {
       fail(`${viewport.name}: horizontal overflow (${hero.documentScrollWidth} > ${hero.innerWidth})`);
     }
 
-    for (const selector of iconSelectors) {
-      const locator = page.locator(selector).first();
-      try {
-        await locator.scrollIntoViewIfNeeded({ timeout: 5000 });
-        await page.waitForTimeout(250);
-        const color = await locator.evaluate((element) => getComputedStyle(element).color);
-        if (color !== accentBright) {
-          fail(`${viewport.name}: ${selector} computed color ${color}, expected ${accentBright}`);
+    if (viewport.width >= 768) {
+      for (const selector of iconSelectors) {
+        const locator = page.locator(selector).first();
+        try {
+          await locator.scrollIntoViewIfNeeded({ timeout: 5000 });
+          await page.waitForTimeout(250);
+          const color = await locator.evaluate((element) => getComputedStyle(element).color);
+          if (color !== accentBright) {
+            fail(`${viewport.name}: ${selector} computed color ${color}, expected ${accentBright}`);
+          }
+          const buffer = await locator.screenshot();
+          const ratio = await greenPixelRatio(buffer);
+          if (ratio < 0.03) {
+            fail(`${viewport.name}: ${selector} rendered green pixel ratio ${ratio.toFixed(4)} is too low`);
+          }
+        } catch (error) {
+          fail(`${viewport.name}: ${selector} check failed: ${error.message.split('\n')[0]}`);
         }
-        const buffer = await locator.screenshot();
-        const ratio = await greenPixelRatio(buffer);
-        if (ratio < 0.03) {
-          fail(`${viewport.name}: ${selector} rendered green pixel ratio ${ratio.toFixed(4)} is too low`);
-        }
-      } catch (error) {
-        fail(`${viewport.name}: ${selector} check failed: ${error.message.split('\n')[0]}`);
       }
     }
   } finally {
