@@ -12,6 +12,7 @@
   const navToggle = document.querySelector('.nav-toggle');
   const mainNav = document.getElementById('mainNav');
   const heroGrid = document.querySelector('.hero-grid');
+  const heroVisual = document.querySelector('.hero-visual');
   const heroSection = document.getElementById('home');
   const timeline = document.getElementById('timeline');
   const timelineLine = document.querySelector('.timeline-line');
@@ -198,7 +199,8 @@
     if (heroGrid && heroSection) {
       const heroObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          heroGrid.classList.toggle('is-paused', !entry.isIntersecting);
+          heroGrid?.classList.toggle('is-paused', !entry.isIntersecting);
+          heroVisual?.classList.toggle('is-paused', !entry.isIntersecting);
         });
       }, { threshold: 0 });
       heroObserver.observe(heroSection);

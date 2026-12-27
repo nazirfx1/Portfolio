@@ -255,20 +255,20 @@ async function main() {
       }
 
       const home = await page.evaluate(() => ({
-        picture: getComputedStyle(document.querySelector('.hero-mobile-picture')).display !== 'none',
-        frameHidden: getComputedStyle(document.querySelector('.photo-frame')).display === 'none',
+        picture: getComputedStyle(document.querySelector('.photo-frame')).display !== 'none',
+        badges: document.querySelectorAll('.float-icon').length,
         actions: document.querySelectorAll('.hero-actions .btn').length,
         chips: document.querySelectorAll('.hero-points li').length,
       }));
       await page.evaluate(() => { window.location.hash = '#home'; });
       await page.waitForTimeout(400);
       const homeState = await page.evaluate(() => ({
-        picture: getComputedStyle(document.querySelector('.hero-mobile-picture')).display !== 'none',
-        frameHidden: getComputedStyle(document.querySelector('.photo-frame')).display === 'none',
+        picture: getComputedStyle(document.querySelector('.photo-frame')).display !== 'none',
+        badges: document.querySelectorAll('.float-icon').length,
         actions: document.querySelectorAll('.hero-actions .btn').length,
         chips: document.querySelectorAll('.hero-points li').length,
       }));
-      if (!homeState.picture || !homeState.frameHidden || homeState.actions !== 2 || homeState.chips !== 3) {
+      if (!homeState.picture || homeState.badges !== 4 || homeState.actions !== 2 || homeState.chips !== 3) {
         fail(`home: mobile hero state incorrect ${JSON.stringify(homeState)}`);
       }
 

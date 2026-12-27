@@ -2325,7 +2325,6 @@ h3 {
   body.mobile-ui .site-header,
   body.mobile-ui .back-to-top,
   body.mobile-ui .site-footer,
-  body.mobile-ui .hero-grid,
   body.mobile-ui .section::before,
   body.mobile-ui .section::after {
     display: none;
@@ -2425,23 +2424,56 @@ h3 {
     --m-hero-delay: 280ms;
   }
 
-  body.mobile-ui .hero-mobile-picture.mobile-only {
-    display: block;
-    width: min(100%, calc(42svh * 0.8));
-    aspect-ratio: 4 / 5;
-    height: auto;
-    max-height: 42svh;
-    margin-inline: auto;
-    border-radius: 24px;
-    overflow: hidden;
-    background: #1f3b31;
+  body.mobile-ui .hero-visual.hero-anim {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: var(--hero-delay, 0ms);
   }
 
-  body.mobile-ui .hero-mobile-picture img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
+  body.mobile-ui .photo-frame {
+    width: min(72vw, 215px);
+    animation-name: hero-float-sm;
+  }
+
+  body.mobile-ui .float-icon {
+    gap: 6px;
+    padding: 6px 9px;
+    font-size: 0.6rem;
+    animation-name: icon-float-sm;
+  }
+
+  body.mobile-ui .float-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  body.mobile-ui .float-icon-one { top: 4%; left: 4px; }
+  body.mobile-ui .float-icon-two { top: 30%; right: 4px; }
+  body.mobile-ui .float-icon-three { bottom: 30%; left: 4px; }
+  body.mobile-ui .float-icon-four { right: 4px; bottom: 4%; }
+
+  body.mobile-ui .hero-visual.is-paused .photo-frame,
+  body.mobile-ui .hero-visual.is-paused .float-icon {
+    animation-play-state: paused;
+  }
+
+  @keyframes hero-float-sm {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes icon-float-sm {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
   }
 
   body.mobile-ui .hero-title {
@@ -2453,11 +2485,6 @@ h3 {
   body.mobile-ui .hero-title-line {
     display: inline;
     white-space: normal;
-  }
-
-  body.mobile-ui .photo-frame,
-  body.mobile-ui .float-icon {
-    display: none;
   }
 
   body.mobile-ui .hero-actions {
@@ -3382,6 +3409,11 @@ h3 {
   body.mobile-ui .skill-card > ul,
   body.mobile-ui .timeline-card > ul {
     transition: none;
+  }
+
+  body.mobile-ui .hero-visual.hero-anim {
+    opacity: 1;
+    transform: none;
   }
 }
 
