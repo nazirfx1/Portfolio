@@ -153,7 +153,7 @@ async function checkContact(page) {
     rings: document.querySelectorAll('.language-meter').length,
     metersVisible: getComputedStyle(document.querySelector('.languages-grid')).display !== 'none',
     writeButton: Boolean(document.querySelector('.contact-write')),
-    fields: ['name', 'email', 'message'].every((id) => document.getElementById(id)),
+    fields: ['cfName', 'cfEmail', 'cfMessage'].every((id) => document.getElementById(id)),
   }));
   if (data.call !== 'tel:+252634052826') {
     fail(`contact: Call href ${data.call}`);
@@ -172,21 +172,31 @@ async function checkContact(page) {
   }
 
   await page.locator('.contact-write').click();
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(500);
   const sheet = await page.evaluate(() => ({
-    open: document.getElementById('contactSheet')?.classList.contains('is-open'),
-    hidden: document.getElementById('contactSheet')?.hidden,
-    formInSheet: Boolean(document.querySelector('#contactSheetBody #contactForm')),
-    sheetClass: document.getElementById('contactForm')?.classList.contains('contact-form-sheet'),
+    open: document.getElementById('contactModal')?.classList.contains('is-open'),
+    hidden: document.getElementById('contactModal')?.hidden,
+    formInModal: Boolean(document.querySelector('#contactModalFields #contactForm')),
+    cardBox: (() => {
+      const card = document.querySelector('#contactModal .contact-modal-card');
+      if (!card) {
+        return null;
+      }
+      const r = card.getBoundingClientRect();
+      return { w: Math.round(r.width), h: Math.round(r.height), vw: window.innerWidth, vh: window.innerHeight };
+    })(),
   }));
-  if (!sheet.open || sheet.hidden || !sheet.formInSheet || !sheet.sheetClass) {
-    fail(`contact: bottom sheet did not open correctly ${JSON.stringify(sheet)}`);
+  if (!sheet.open || sheet.hidden || !sheet.formInModal) {
+    fail(`contact: modal did not open correctly ${JSON.stringify(sheet)}`);
+  }
+  if (sheet.cardBox && (sheet.cardBox.w > sheet.cardBox.vw - 32 + 2 || sheet.cardBox.h > sheet.cardBox.vh * 0.8 + 2)) {
+    fail(`contact: modal card exceeds spec size ${JSON.stringify(sheet.cardBox)}`);
   }
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(450);
-  const closed = await page.evaluate(() => document.getElementById('contactSheet')?.hidden);
+  await page.waitForTimeout(500);
+  const closed = await page.evaluate(() => document.getElementById('contactModal')?.hidden);
   if (!closed) {
-    fail('contact: bottom sheet did not close on Escape');
+    fail('contact: modal did not close on Escape');
   }
 }
 

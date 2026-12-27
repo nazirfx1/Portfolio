@@ -13,7 +13,8 @@
     "capture:mobile": "node scripts/capture-mobile-screens.js",
     "audit:mobile": "node scripts/audit-mobile-ui.js",
     "capture:motion": "node scripts/capture-mobile-motion.js",
-    "test:cv-api": "node scripts/test-request-cv.js"
+    "test:cv-api": "node scripts/test-request-cv.js",
+    "test:contact-api": "node scripts/test-contact.js"
   },
   "repository": {
     "type": "git",

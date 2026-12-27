@@ -42,7 +42,7 @@ async function run(browser, url, vp, scenario) {
   // client validation: submit empty
   await page.locator('#cvRequestForm .cv-submit').click();
   await page.waitForTimeout(300);
-  const valErr = await page.evaluate(() => document.querySelectorAll('#cvRequestForm .field-error:not(:empty)').length);
+  const valErr = await page.evaluate(() => document.querySelectorAll('#cvRequestForm .fx-error:not(:empty)').length);
   check(`${vp.w} client validation shows errors`, valErr >= 4, `errors=${valErr}`);
 
   if (scenario === 'success') {

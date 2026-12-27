@@ -9,6 +9,9 @@
   "functions": {
     "api/request-cv.js": {
       "includeFiles": "private/cv.pdf"
+    },
+    "api/contact.js": {
+      "includeFiles": "assets/data/projects.json"
     }
   },
   "headers": [

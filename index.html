@@ -32,6 +32,8 @@
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/formkit.js" defer></script>
+  <script src="js/contact-request.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/cv-request.js" defer></script>
 
@@ -103,6 +105,8 @@
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1v-9z"/></symbol>
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.2 10.8l6.6-3.6M8.2 13.2l6.6 3.6"/></symbol>
     <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" id="icon-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/></symbol>
   </svg>
 
   <header class="mobile-header mobile-only">
@@ -760,30 +764,101 @@
             </ul>
           </div>
 
-          <form class="contact-form reveal" id="contactForm" action="mailto:nazirfxone@gmail.com" method="post" enctype="text/plain" novalidate>
-            <div class="sheet-fields">
-              <div class="form-field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your name">
-                <span class="field-error" data-error-for="name"></span>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="fx-fields">
+              <div class="fx-field" data-name="name">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-user"></use></svg>
+                  <input class="fx-input" id="cfName" name="name" type="text" autocomplete="name" required placeholder=" ">
+                  <label class="fx-label" for="cfName">Full name</label>
+                  <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+                </div>
+                <span class="fx-error" data-error-for="cfName"></span>
               </div>
-              <div class="form-field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-                <span class="field-error" data-error-for="email"></span>
+              <div class="fx-field" data-name="company">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-globe"></use></svg>
+                  <input class="fx-input" id="cfCompany" name="company" type="text" autocomplete="organization" placeholder=" ">
+                  <label class="fx-label" for="cfCompany">Company <span class="fx-optional">(optional)</span></label>
+                  <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+                </div>
+                <span class="fx-error" data-error-for="cfCompany"></span>
               </div>
-              <div class="form-field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="6" required minlength="10" placeholder="Tell me about your project or question"></textarea>
-                <p class="form-count" id="messageCount">0 / 1000</p>
-                <span class="field-error" data-error-for="message"></span>
+              <div class="fx-field" data-name="title">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-briefcase"></use></svg>
+                  <input class="fx-input" id="cfTitle" name="title" type="text" autocomplete="organization-title" required placeholder=" ">
+                  <label class="fx-label" for="cfTitle">Title</label>
+                  <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+                </div>
+                <span class="fx-error" data-error-for="cfTitle"></span>
+              </div>
+              <div class="fx-field" data-name="email">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg>
+                  <input class="fx-input" id="cfEmail" name="email" type="email" autocomplete="email" required placeholder=" ">
+                  <label class="fx-label" for="cfEmail">Email</label>
+                  <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+                </div>
+                <span class="fx-error" data-error-for="cfEmail"></span>
+              </div>
+              <div class="fx-field" data-name="phone">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg>
+                  <input class="fx-input" id="cfPhone" name="phone" type="tel" autocomplete="tel" required placeholder=" ">
+                  <label class="fx-label" for="cfPhone">Phone</label>
+                  <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+                </div>
+                <span class="fx-error" data-error-for="cfPhone"></span>
+              </div>
+              <div class="fx-field fx-select" data-name="service">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-layers"></use></svg>
+                  <button class="fx-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="fx-select-text is-empty">None</span>
+                  </button>
+                  <label class="fx-label">Service <span class="fx-optional">(optional)</span></label>
+                  <svg class="fx-chevron" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-chevron-down"></use></svg>
+                </div>
+                <ul class="fx-menu" role="listbox" aria-label="Service" hidden></ul>
+                <input type="hidden" name="service" value="">
+                <span class="fx-error" data-error-for="service"></span>
+              </div>
+              <div class="fx-field fx-select" data-name="project">
+                <div class="fx-box">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-code"></use></svg>
+                  <button class="fx-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="fx-select-text is-empty">None</span>
+                  </button>
+                  <label class="fx-label">Related project <span class="fx-optional">(optional)</span></label>
+                  <svg class="fx-chevron" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-chevron-down"></use></svg>
+                </div>
+                <ul class="fx-menu" role="listbox" aria-label="Related project" hidden></ul>
+                <input type="hidden" name="project" value="">
+                <span class="fx-error" data-error-for="project"></span>
+              </div>
+              <div class="fx-field fx-field--wide" data-name="message">
+                <div class="fx-box fx-box--area">
+                  <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-message"></use></svg>
+                  <textarea class="fx-input fx-textarea" id="cfMessage" name="message" rows="3" required maxlength="1000" placeholder=" "></textarea>
+                  <label class="fx-label" for="cfMessage">Message</label>
+                  <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+                </div>
+                <div class="fx-meta">
+                  <span class="fx-error" data-error-for="cfMessage"></span>
+                  <span class="form-count" id="messageCount">0 / 1000</span>
+                </div>
               </div>
             </div>
-            <button class="btn btn-primary btn-submit" type="submit">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-send"></use></svg>
-              Send Message
-            </button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <input class="cv-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="fx-foot">
+              <div class="cv-turnstile" id="contactTurnstile"></div>
+              <button class="btn btn-primary btn-submit" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-send"></use></svg>
+                <span class="contact-submit-text">Send Message</span>
+              </button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </div>
           </form>
         </div>
 
@@ -867,19 +942,27 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-arrow-up"></use></svg>
   </a>
 
-  <div class="contact-sheet mobile-only" id="contactSheet" role="dialog" aria-modal="true" aria-labelledby="contactSheetTitle" hidden>
-    <div class="contact-sheet-backdrop" data-sheet-close></div>
-    <div class="contact-sheet-panel">
-      <div class="contact-sheet-handle" data-sheet-drag>
-        <span></span>
-      </div>
-      <div class="contact-sheet-head">
-        <h2 id="contactSheetTitle">Write a message</h2>
-        <button class="contact-sheet-close" type="button" data-sheet-close aria-label="Close message form">
+  <div class="cv-modal contact-modal mobile-only" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" hidden>
+    <div class="cv-modal-backdrop" data-contact-close></div>
+    <div class="cv-modal-card contact-modal-card">
+      <div class="cv-modal-head">
+        <div class="cv-modal-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-shield-check"></use></svg>
+          </span>
+          <span class="cv-modal-brand-text"><strong>Abdinasir Ismail</strong><small>nazirfx1.com</small></span>
+        </div>
+        <button class="cv-modal-close" type="button" data-contact-close aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-x"></use></svg>
         </button>
       </div>
-      <div class="contact-sheet-body" id="contactSheetBody"></div>
+      <div class="contact-modal-titlerow">
+        <h2 class="cv-modal-title" id="contactModalTitle">Write a message</h2>
+        <p class="cv-modal-sub">Tell me about your project or question — I will get back to you.</p>
+      </div>
+      <div class="contact-modal-scroll" id="contactModalScroll">
+        <div class="contact-modal-fields" id="contactModalFields"></div>
+      </div>
     </div>
   </div>
 
@@ -934,30 +1017,52 @@
       <h2 class="cv-modal-title" id="cvModalTitle">Request the CV</h2>
       <p class="cv-modal-sub">Fill in your details and the CV will arrive by email.</p>
       <form id="cvRequestForm" novalidate>
-        <div class="form-field">
-          <label for="cvName">Full name</label>
-          <input id="cvName" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name">
-          <span class="field-error" data-error-for="cvName"></span>
-        </div>
-        <div class="form-field">
-          <label for="cvCompany">Company <span class="field-optional">(optional)</span></label>
-          <input id="cvCompany" name="company" type="text" autocomplete="organization" placeholder="Company or organisation">
-          <span class="field-error" data-error-for="cvCompany"></span>
-        </div>
-        <div class="form-field">
-          <label for="cvTitle">Title</label>
-          <input id="cvTitle" name="title" type="text" autocomplete="organization-title" required minlength="2" placeholder="Job title">
-          <span class="field-error" data-error-for="cvTitle"></span>
-        </div>
-        <div class="form-field">
-          <label for="cvEmail">Email</label>
-          <input id="cvEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          <span class="field-error" data-error-for="cvEmail"></span>
-        </div>
-        <div class="form-field">
-          <label for="cvPhone">Phone number</label>
-          <input id="cvPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+252 63 405 2826">
-          <span class="field-error" data-error-for="cvPhone"></span>
+        <div class="fx-fields">
+          <div class="fx-field" data-name="name">
+            <div class="fx-box">
+              <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-user"></use></svg>
+              <input class="fx-input" id="cvName" name="name" type="text" autocomplete="name" required placeholder=" ">
+              <label class="fx-label" for="cvName">Full name</label>
+              <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+            </div>
+            <span class="fx-error" data-error-for="cvName"></span>
+          </div>
+          <div class="fx-field" data-name="company">
+            <div class="fx-box">
+              <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-globe"></use></svg>
+              <input class="fx-input" id="cvCompany" name="company" type="text" autocomplete="organization" placeholder=" ">
+              <label class="fx-label" for="cvCompany">Company <span class="fx-optional">(optional)</span></label>
+              <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+            </div>
+            <span class="fx-error" data-error-for="cvCompany"></span>
+          </div>
+          <div class="fx-field" data-name="title">
+            <div class="fx-box">
+              <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-briefcase"></use></svg>
+              <input class="fx-input" id="cvTitle" name="title" type="text" autocomplete="organization-title" required placeholder=" ">
+              <label class="fx-label" for="cvTitle">Title</label>
+              <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+            </div>
+            <span class="fx-error" data-error-for="cvTitle"></span>
+          </div>
+          <div class="fx-field" data-name="email">
+            <div class="fx-box">
+              <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-mail"></use></svg>
+              <input class="fx-input" id="cvEmail" name="email" type="email" autocomplete="email" required placeholder=" ">
+              <label class="fx-label" for="cvEmail">Email</label>
+              <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+            </div>
+            <span class="fx-error" data-error-for="cvEmail"></span>
+          </div>
+          <div class="fx-field" data-name="phone">
+            <div class="fx-box">
+              <svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-phone"></use></svg>
+              <input class="fx-input" id="cvPhone" name="phone" type="tel" autocomplete="tel" required placeholder=" ">
+              <label class="fx-label" for="cvPhone">Phone number</label>
+              <svg class="fx-check" viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" href="#icon-check"></use></svg>
+            </div>
+            <span class="fx-error" data-error-for="cvPhone"></span>
+          </div>
         </div>
         <input class="cv-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cv-turnstile" id="cvTurnstile"></div>
