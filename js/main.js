@@ -1135,6 +1135,7 @@
 
   function setMobileLock(locked) {
     document.body.classList.toggle('mobile-lock', locked);
+    document.documentElement.classList.toggle('mobile-ui-locked', locked);
   }
 
   function openMobileDrawer() {
@@ -1268,10 +1269,6 @@
           // sharing is best-effort on mobile
         }
       }
-    });
-
-    document.querySelector('.mobile-footer-top')?.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
 

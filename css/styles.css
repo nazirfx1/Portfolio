@@ -3368,7 +3368,6 @@ h3 {
   body.mobile-ui .mobile-dock-sheet .mobile-overlay-backdrop,
   body.mobile-ui .mobile-header,
   body.mobile-ui .mobile-dock-indicator,
-  body.mobile-ui .mobile-footer-top,
   body.mobile-ui .contact-form-sheet label,
   body.mobile-ui .contact-form-sheet input,
   body.mobile-ui .contact-form-sheet textarea,
@@ -3953,85 +3952,6 @@ h3 {
   body.mobile-ui .mobile-footer-social svg {
     width: 20px;
     height: 20px;
-  }
-
-  body.mobile-ui .mobile-footer-links {
-    margin-bottom: 14px;
-    text-align: left;
-  }
-
-  body.mobile-ui .mobile-footer-links summary {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    color: var(--heading);
-    font-size: 14px;
-    font-weight: 600;
-    list-style: none;
-  }
-
-  body.mobile-ui .mobile-footer-links summary::-webkit-details-marker {
-    display: none;
-  }
-
-  body.mobile-ui .mobile-footer-links summary::after {
-    content: '+';
-    color: var(--accent);
-    font-size: 20px;
-    line-height: 1;
-    transition: transform 0.2s ease;
-  }
-
-  body.mobile-ui .mobile-footer-links[open] summary::after {
-    transform: rotate(45deg);
-  }
-
-  body.mobile-ui .mobile-footer-links nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 14px;
-    padding: 6px 0 4px;
-  }
-
-  body.mobile-ui .mobile-footer-links nav a {
-    display: flex;
-    min-height: 40px;
-    align-items: center;
-    color: var(--text);
-    font-size: 13px;
-    text-decoration: none;
-  }
-
-  body.mobile-ui .mobile-footer-links nav a:active {
-    color: var(--accent);
-  }
-
-  body.mobile-ui .mobile-footer-top {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 0 18px;
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    background: transparent;
-    color: var(--accent);
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    transition: transform 0.18s ease, background 0.18s ease;
-  }
-
-  body.mobile-ui .mobile-footer-top:active {
-    transform: scale(0.96);
-  }
-
-  body.mobile-ui .mobile-footer-top svg {
-    width: 16px;
-    height: 16px;
   }
 
   body.mobile-ui .mobile-footer-copy {
