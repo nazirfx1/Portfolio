@@ -16,7 +16,7 @@ const viewports = [
 ];
 
 const iconSelectors = [
-  '.brand-mark svg',
+  '.site-header .brand-mark svg',
   '.section-label svg',
   '.float-icon svg',
   '.service-icon svg',

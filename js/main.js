@@ -23,7 +23,24 @@
   const portfolioStatus = document.getElementById('portfolioStatus');
   const projectsGrid = document.getElementById('projectsGrid');
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const mobileTabIndicator = document.querySelector('.mobile-tabbar-indicator');
+  const mobileHeader = document.querySelector('.mobile-header');
+  const mobileScreenTitle = document.getElementById('mobileScreenTitle');
+  const mobileScrollProgress = document.getElementById('mobileScrollProgress');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDock = document.querySelector('.mobile-dock');
+  const mobileDockIndicator = document.querySelector('.mobile-dock-indicator');
+  const mobileDockMore = document.getElementById('mobileDockMore');
+  const mobileDockSheet = document.getElementById('mobileDockSheet');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerPanel = document.querySelector('.mobile-drawer-panel');
+  const contactSheetPanel = document.querySelector('.contact-sheet-panel');
+  const contactGrid = document.querySelector('.contact-grid');
+  const contactSheet = document.getElementById('contactSheet');
+  const contactSheetBody = document.getElementById('contactSheetBody');
+  const contactWriteButton = document.querySelector('.contact-write');
+  const messageCount = document.getElementById('messageCount');
+  const mobileQuery = window.matchMedia('(max-width: 767px)');
+  let mobileChromeLastY = 0;
   let portfolioLoadStarted = false;
 
   document.querySelectorAll('.hero-anim').forEach((element, index) => {
@@ -39,6 +56,9 @@
   if (year) {
     year.textContent = String(new Date().getFullYear());
   }
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 
   window.addEventListener('load', () => {
     const preloader = document.getElementById('preloader');
@@ -59,6 +79,7 @@
     header?.classList.toggle('scrolled', scrolled);
     backToTop?.classList.toggle('is-visible', window.scrollY > 620);
     updateTimelineProgress();
+    onMobileChromeScroll();
   }
 
   function updateTimelineProgress() {
@@ -95,6 +116,8 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       setNavOpen(false);
+      closeMobileOverlays();
+      closeContactSheet();
     }
   });
 
@@ -139,6 +162,7 @@
         const circle = entry.target;
         meterObserver.unobserve(circle);
         animateMeter(circle);
+        animateMeterPercent(circle);
       });
     }, { threshold: 0.55 });
 
@@ -232,6 +256,33 @@
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       circle.style.strokeDashoffset = String(startOffset + ((endOffset - startOffset) * eased));
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function animateMeterPercent(circle) {
+    const label = circle.closest('svg')?.querySelector('.meter-percent');
+    if (!label) {
+      return;
+    }
+
+    const target = Math.round(Number(circle.dataset.progress || 0) * 100);
+    if (reduceMotion) {
+      label.textContent = `${target}%`;
+      return;
+    }
+
+    const duration = 1000;
+    const start = performance.now();
+
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      label.textContent = `${Math.round(target * eased)}%`;
       if (progress < 1) {
         requestAnimationFrame(tick);
       }
@@ -630,7 +681,13 @@
   }
 
   contactForm?.querySelectorAll('input, textarea').forEach((input) => {
-    input.addEventListener('input', () => setFieldError(input));
+    input.addEventListener('input', () => {
+      setFieldError(input);
+      input.closest('.form-field')?.classList.toggle('is-filled', input.value.trim().length > 0);
+      if (input.name === 'message') {
+        updateMessageCount();
+      }
+    });
   });
 
   contactForm?.addEventListener('submit', async (event) => {
@@ -647,6 +704,27 @@
     }
 
     const { name, email, message } = result.values;
+    const submitButton = contactForm.querySelector('.btn-submit');
+
+    function setSubmitState(state) {
+      if (!submitButton) {
+        return;
+      }
+      submitButton.disabled = state !== 'idle';
+      submitButton.classList.toggle('is-sending', state === 'sending');
+      submitButton.classList.toggle('is-sent', state === 'sent');
+      const icon = submitButton.querySelector('svg');
+      const textNode = [...submitButton.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      if (state === 'sending') {
+        submitButton.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Sending…</span>';
+      } else if (state === 'sent') {
+        submitButton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" href="#icon-check"></use></svg><span>Message sent</span>';
+      } else {
+        submitButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-send"></use></svg> Send Message';
+      }
+    }
+
+    setSubmitState('sending');
 
     if (!FORMSPREE_ENDPOINT) {
       const subject = encodeURIComponent(`Portfolio message from ${name}`);
@@ -654,6 +732,8 @@
       window.location.href = `mailto:nazirfxone@gmail.com?subject=${subject}&body=${body}`;
       formStatus.textContent = 'Opening your email client with your message.';
       formStatus.classList.remove('is-error');
+      setSubmitState('sent');
+      window.setTimeout(() => setSubmitState('idle'), 2600);
       return;
     }
 
@@ -675,15 +755,19 @@
       }
 
       contactForm.reset();
+      syncFloatingLabels();
+      updateMessageCount();
       formStatus.textContent = 'Message sent. Thank you for reaching out.';
       formStatus.classList.remove('is-error');
+      setSubmitState('sent');
+      window.setTimeout(() => setSubmitState('idle'), 2600);
     } catch (error) {
       formStatus.textContent = 'Message could not be sent. Please email nazirfxone@gmail.com directly.';
       formStatus.classList.add('is-error');
+      setSubmitState('idle');
     }
   });
 
-  const mobileQuery = window.matchMedia('(max-width: 767px)');
   const mobileRouteMap = {
     home: 'home',
     about: 'about',
@@ -696,7 +780,6 @@
     portfolio: 'projects',
     languages: 'contact',
     contact: 'contact',
-    menu: 'menu',
   };
   const accordionGroups = [
     '.services-layout .service-card',
@@ -709,19 +792,70 @@
     return mobileRouteMap[hash] || 'home';
   }
 
-  function mobileTabForRoute(route) {
-    if (route === 'about' || route === 'skills' || route === 'experience') {
-      return 'about';
-    }
-    if (route === 'projects') {
+  const mobileScreenNames = {
+    home: 'Home',
+    about: 'About',
+    services: 'Services',
+    skills: 'Skills',
+    experience: 'Experience',
+    projects: 'Projects',
+    contact: 'Contact',
+  };
+  const mobileDockOrder = ['home', 'about', 'more', 'projects', 'contact'];
+  const mobileDockKeys = {
+    home: 'home',
+    about: 'about',
+    services: 'more',
+    skills: 'more',
+    experience: 'more',
+    projects: 'projects',
+    contact: 'contact',
+  };
+
+  function mobileDockKeyForRoute(route) {
+    return mobileDockKeys[route] || '';
+  }
+
+  function mobileDrawerKeyFromHash() {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0]);
+    if (hash === 'portfolio') {
       return 'projects';
     }
-    return route === 'home' || route === 'services' || route === 'contact' ? route : '';
+    return ['home', 'about', 'services', 'skills', 'experience', 'education', 'languages', 'contact'].includes(hash) ? hash : '';
+  }
+
+  function applyMobileDockState(route) {
+    const dockKey = mobileDockKeyForRoute(route);
+
+    document.querySelectorAll('.mobile-dock-item[data-dock]').forEach((item) => {
+      item.classList.toggle('is-active', item.dataset.dock === dockKey);
+    });
+    mobileDockMore?.classList.toggle('is-active', dockKey === 'more');
+
+    const dockIndex = mobileDockOrder.indexOf(dockKey);
+    if (mobileDockIndicator) {
+      mobileDockIndicator.classList.toggle('is-visible', dockIndex >= 0);
+      if (dockIndex >= 0) {
+        mobileDockIndicator.style.transform = `translateX(${dockIndex * 100}%)`;
+      }
+    }
+
+    if (mobileScreenTitle) {
+      mobileScreenTitle.textContent = mobileScreenNames[route] || 'Home';
+    }
+
+    const drawerKey = mobileDrawerKeyFromHash();
+    document.querySelectorAll('[data-drawer-nav]').forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.drawerNav === drawerKey);
+    });
   }
 
   function applyMobileRoute() {
     if (!mobileQuery.matches) {
       document.body.classList.remove('mobile-ui');
+      closeMobileOverlays(false);
+      closeContactSheet(false);
+      syncMobileContactForm();
       return;
     }
 
@@ -733,26 +867,13 @@
       section.classList.toggle('is-active', screen === route);
     });
 
-    const activeTab = mobileTabForRoute(route);
-    document.querySelectorAll('.mobile-tabbar a').forEach((link) => {
-      link.classList.toggle('is-active', link.dataset.tab === activeTab);
-    });
+    applyMobileDockState(route);
 
-    if (mobileTabIndicator) {
-      const tabOrder = ['home', 'about', 'services', 'projects', 'contact'];
-      const tabIndex = tabOrder.indexOf(activeTab);
-      if (tabIndex >= 0) {
-        mobileTabIndicator.style.opacity = '1';
-        mobileTabIndicator.style.transform = `translateX(${tabIndex * 100}%)`;
-      } else {
-        mobileTabIndicator.style.opacity = '0';
-      }
+    closeMobileOverlays(false);
+    if (route !== 'contact') {
+      closeContactSheet(false);
     }
-
-    const menuLink = document.querySelector('.mobile-menu-link');
-    if (menuLink) {
-      menuLink.setAttribute('aria-current', route === 'menu' ? 'page' : 'false');
-    }
+    syncMobileContactForm();
 
     window.scrollTo(0, 0);
     syncMobileAccordions();
@@ -835,48 +956,462 @@
     });
   }
 
-  function initMobileLanguageBars() {
-    const track = document.querySelector('.language-bars');
-    const bars = [...document.querySelectorAll('.language-bar-track i')];
-    if (!track || !bars.length) {
+  function syncFloatingLabels() {
+    contactForm?.querySelectorAll('.form-field').forEach((field) => {
+      const input = field.querySelector('input, textarea');
+      field.classList.toggle('is-filled', Boolean(input && input.value.trim().length));
+    });
+  }
+
+  function updateMessageCount() {
+    const message = contactForm?.elements.namedItem('message');
+    if (messageCount && message) {
+      messageCount.textContent = `${message.value.length} / ${message.maxLength > 0 ? message.maxLength : 1000}`;
+    }
+  }
+
+  function syncMobileContactForm() {
+    if (!contactForm || !contactGrid) {
       return;
     }
 
-    const fillBars = () => {
-      bars.forEach((bar) => {
-        const percent = bar.dataset.percent || bar.className.match(/w-(\d+)/)?.[1] || '100';
-        const target = `${percent}%`;
-        if (reduceMotion) {
-          bar.style.transition = 'none';
-          bar.style.width = target;
+    const message = contactForm.elements.namedItem('message');
+
+    if (mobileQuery.matches) {
+      contactForm.classList.remove('reveal');
+      contactForm.classList.add('contact-form-sheet');
+      if (contactSheetBody && contactForm.parentElement !== contactSheetBody) {
+        contactSheetBody.appendChild(contactForm);
+      }
+      if (message) {
+        message.maxLength = 1000;
+      }
+    } else {
+      if (contactForm.parentElement !== contactGrid) {
+        const info = contactGrid.querySelector('.contact-info');
+        contactGrid.insertBefore(contactForm, info ? info.nextSibling : null);
+      }
+      contactForm.classList.remove('contact-form-sheet');
+      contactForm.classList.add('reveal');
+      if (message) {
+        message.removeAttribute('maxlength');
+      }
+    }
+
+    syncFloatingLabels();
+    updateMessageCount();
+  }
+
+  function contactSheetFocusables() {
+    if (!contactSheet) {
+      return [];
+    }
+    return [...contactSheet.querySelectorAll('a[href], button, input, textarea, select, [tabindex]')]
+      .filter((element) => !element.disabled && element.getAttribute('tabindex') !== '-1' && element.getClientRects().length);
+  }
+
+  function openContactSheet() {
+    if (!mobileQuery.matches || !contactSheet || !contactForm) {
+      return;
+    }
+
+    syncMobileContactForm();
+    contactSheet.hidden = false;
+    requestAnimationFrame(() => {
+      contactSheet.classList.add('is-open');
+      requestAnimationFrame(() => {
+        contactSheet.classList.add('is-shown');
+        contactSheetPanel?.classList.add('is-shown');
+      });
+    });
+    document.body.classList.add('contact-sheet-open');
+
+    window.setTimeout(() => {
+      const firstInput = contactSheet.querySelector('.form-field input, .form-field textarea');
+      (firstInput || contactSheetFocusables()[0])?.focus();
+    }, 320);
+  }
+
+  function closeContactSheet(restoreFocus = true) {
+    if (!contactSheet || contactSheet.hidden) {
+      return;
+    }
+
+    contactSheet.classList.remove('is-open');
+    contactSheet.classList.remove('is-shown');
+    contactSheetPanel?.classList.remove('is-shown');
+    document.body.classList.remove('contact-sheet-open');
+    window.setTimeout(() => {
+      contactSheet.hidden = true;
+    }, reduceMotion ? 0 : 310);
+
+    if (restoreFocus) {
+      contactWriteButton?.focus();
+    }
+  }
+
+  function initContactSheet() {
+    if (!contactSheet) {
+      return;
+    }
+
+    contactWriteButton?.addEventListener('click', openContactSheet);
+
+    contactSheet.addEventListener('click', (event) => {
+      if (event.target.closest('[data-sheet-close]')) {
+        closeContactSheet();
+      }
+    });
+
+    contactSheet.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeContactSheet();
+        return;
+      }
+      if (event.key !== 'Tab') {
+        return;
+      }
+      const focusables = contactSheetFocusables();
+      if (!focusables.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!contactSheet.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    const dragHandle = contactSheet.querySelector('[data-sheet-drag]');
+    let dragStartY = 0;
+    dragHandle?.addEventListener('pointerdown', (event) => {
+      dragStartY = event.clientY;
+    });
+    dragHandle?.addEventListener('pointerup', (event) => {
+      if (event.clientY - dragStartY > 60) {
+        closeContactSheet();
+      }
+    });
+    dragHandle?.addEventListener('pointercancel', () => {
+      dragStartY = 0;
+    });
+  }
+
+  function initContactCopyButtons() {
+    document.querySelectorAll('.contact-copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const text = button.dataset.copy || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (error) {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+        }
+        button.classList.add('is-copied');
+        button.textContent = 'Copied';
+        window.setTimeout(() => {
+          button.classList.remove('is-copied');
+          button.textContent = 'Copy';
+        }, 1600);
+      });
+    });
+  }
+
+  function setMobileLock(locked) {
+    document.body.classList.toggle('mobile-lock', locked);
+  }
+
+  function openMobileDrawer() {
+    if (!mobileQuery.matches || !mobileDrawer) {
+      return;
+    }
+    mobileDrawer.classList.add('is-open');
+    requestAnimationFrame(() => {
+      mobileDrawer.classList.add('is-shown');
+      mobileDrawerPanel?.classList.add('is-shown');
+    });
+    mobileMenuBtn?.classList.add('is-open');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+    setMobileLock(true);
+    window.setTimeout(() => mobileDrawerPanel?.querySelector('a')?.focus(), reduceMotion ? 0 : 320);
+  }
+
+  function closeMobileDrawer(restoreFocus = true) {
+    if (!mobileDrawer || !mobileDrawer.classList.contains('is-open')) {
+      return;
+    }
+    mobileDrawer.classList.remove('is-shown');
+    mobileDrawerPanel?.classList.remove('is-shown');
+    window.setTimeout(() => mobileDrawer.classList.remove('is-open'), reduceMotion ? 0 : 300);
+    mobileMenuBtn?.classList.remove('is-open');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    if (!mobileDockSheet?.classList.contains('is-open')) {
+      setMobileLock(false);
+    }
+    if (restoreFocus) {
+      mobileMenuBtn?.focus();
+    }
+  }
+
+  function openDockSheet() {
+    if (!mobileQuery.matches || !mobileDockSheet) {
+      return;
+    }
+    mobileDockSheet.classList.add('is-open');
+    requestAnimationFrame(() => mobileDockSheet.classList.add('is-shown'));
+    mobileDockSheet.querySelector('.mobile-dock-sheet-panel')?.classList.add('is-shown');
+    mobileDockMore?.classList.add('is-open');
+    mobileDockMore?.setAttribute('aria-expanded', 'true');
+    setMobileLock(true);
+  }
+
+  function closeDockSheet(restoreFocus = true) {
+    if (!mobileDockSheet || !mobileDockSheet.classList.contains('is-open')) {
+      return;
+    }
+    mobileDockSheet.classList.remove('is-shown');
+    mobileDockSheet.querySelector('.mobile-dock-sheet-panel')?.classList.remove('is-shown');
+    window.setTimeout(() => mobileDockSheet.classList.remove('is-open'), reduceMotion ? 0 : 260);
+    mobileDockMore?.classList.remove('is-open');
+    mobileDockMore?.setAttribute('aria-expanded', 'false');
+    if (!mobileDrawer?.classList.contains('is-open')) {
+      setMobileLock(false);
+    }
+    if (restoreFocus) {
+      mobileDockMore?.focus();
+    }
+  }
+
+  function closeMobileOverlays(restoreFocus = true) {
+    closeMobileDrawer(restoreFocus);
+    closeDockSheet(restoreFocus);
+  }
+
+  function onMobileChromeScroll() {
+    if (!mobileQuery.matches) {
+      return;
+    }
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (mobileScrollProgress) {
+      mobileScrollProgress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    }
+    mobileHeader?.classList.toggle('is-compact', y > 24);
+    if (y > 160 && y > mobileChromeLastY + 4) {
+      mobileHeader?.classList.add('is-hidden');
+    } else if (y < mobileChromeLastY - 4 || y <= 160) {
+      mobileHeader?.classList.remove('is-hidden');
+    }
+    mobileChromeLastY = y;
+  }
+
+  function initMobileChrome() {
+    mobileMenuBtn?.addEventListener('click', () => {
+      if (mobileDrawer?.classList.contains('is-open')) {
+        closeMobileDrawer();
+      } else {
+        openMobileDrawer();
+      }
+    });
+
+    mobileDockMore?.addEventListener('click', () => {
+      if (mobileDockSheet?.classList.contains('is-open')) {
+        closeDockSheet();
+      } else {
+        openDockSheet();
+      }
+    });
+
+    document.querySelectorAll('[data-drawer-close]').forEach((element) => {
+      element.addEventListener('click', () => closeMobileDrawer());
+    });
+    document.querySelectorAll('[data-dock-sheet-close]').forEach((element) => {
+      element.addEventListener('click', () => closeDockSheet());
+    });
+
+    mobileDrawer?.querySelectorAll('.mobile-drawer-nav a').forEach((link) => {
+      link.addEventListener('click', () => closeMobileDrawer(false));
+    });
+    mobileDockSheet?.querySelectorAll('.mobile-dock-sheet-panel a').forEach((link) => {
+      link.addEventListener('click', () => closeDockSheet(false));
+    });
+
+    const shareButton = document.querySelector('[data-drawer-share]');
+    shareButton?.addEventListener('click', async () => {
+      const shareData = { title: document.title, url: window.location.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
           return;
         }
-        bar.style.transition = 'none';
-        bar.style.width = '0%';
-        void bar.offsetHeight;
-        bar.style.transition = 'width 0.6s ease';
-        bar.style.width = target;
-      });
-    };
+        throw new Error('share unavailable');
+      } catch (error) {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+        } catch (clipboardError) {
+          // sharing is best-effort on mobile
+        }
+      }
+    });
 
-    if (!('IntersectionObserver' in window) || reduceMotion) {
-      fillBars();
+    document.querySelector('.mobile-footer-top')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- Swipe to dismiss + overlay keys ---------- */
+
+  function attachPanelSwipe(panel, { axis, threshold, transform, canStart, onClose }) {
+    if (!panel) {
       return;
     }
+    let startX = 0;
+    let startY = 0;
+    let delta = 0;
+    let tracking = false;
+    let activeAxis = null;
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        fillBars();
-        observer.disconnect();
+    panel.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1 || (canStart && !canStart(event))) {
+        return;
       }
-    }, { threshold: 0.35 });
-    observer.observe(track);
+      const touch = event.touches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+      delta = 0;
+      activeAxis = null;
+      tracking = true;
+    }, { passive: true });
+
+    panel.addEventListener('touchmove', (event) => {
+      if (!tracking) {
+        return;
+      }
+      const touch = event.touches[0];
+      const mx = touch.clientX - startX;
+      const my = touch.clientY - startY;
+      if (!activeAxis) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) {
+          return;
+        }
+        activeAxis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+        if (activeAxis !== axis) {
+          tracking = false;
+          return;
+        }
+        panel.classList.add('is-dragging');
+      }
+      delta = axis === 'x' ? Math.max(0, mx) : Math.max(0, my);
+      panel.style.transform = transform(delta);
+    }, { passive: true });
+
+    const finish = () => {
+      if (!tracking) {
+        return;
+      }
+      tracking = false;
+      panel.classList.remove('is-dragging');
+      panel.style.transform = '';
+      if (delta > threshold) {
+        onClose();
+      }
+    };
+    panel.addEventListener('touchend', finish);
+    panel.addEventListener('touchcancel', finish);
   }
+
+  attachPanelSwipe(mobileDrawerPanel, {
+    axis: 'x',
+    threshold: 90,
+    transform: (d) => `translateX(${d}px)`,
+    onClose: () => closeMobileDrawer(),
+  });
+
+  attachPanelSwipe(mobileDockSheet?.querySelector('.mobile-dock-sheet-panel'), {
+    axis: 'y',
+    threshold: 80,
+    transform: (d) => `translateX(-50%) translateY(${d}px)`,
+    onClose: () => closeDockSheet(),
+  });
+
+  attachPanelSwipe(contactSheetPanel, {
+    axis: 'y',
+    threshold: 90,
+    transform: (d) => `translateY(${d}px)`,
+    canStart: (event) => {
+      const fields = contactSheetBody?.querySelector('.sheet-fields');
+      if (fields && fields.scrollTop > 0) {
+        return false;
+      }
+      return !event.target.closest('input, textarea, select, button, a');
+    },
+    onClose: () => closeContactSheet(),
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const drawerIsOpen = mobileDrawer?.classList.contains('is-open');
+    const dockSheetIsOpen = mobileDockSheet?.classList.contains('is-open');
+    if (event.key === 'Escape') {
+      if (drawerIsOpen) {
+        event.preventDefault();
+        closeMobileDrawer();
+      } else if (dockSheetIsOpen) {
+        event.preventDefault();
+        closeDockSheet();
+      }
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    const panel = drawerIsOpen ? mobileDrawerPanel : dockSheetIsOpen ? mobileDockSheet?.querySelector('.mobile-dock-sheet-panel') : null;
+    if (!panel) {
+      return;
+    }
+    const focusables = [...panel.querySelectorAll('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null || el === document.activeElement);
+    if (!focusables.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    } else if (!panel.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   function initMobileUi() {
     bindMobileAccordions();
-    initMobileLanguageBars();
+    initMobileChrome();
+    initContactSheet();
+    initContactCopyButtons();
+    syncMobileContactForm();
     applyMobileRoute();
+    onMobileChromeScroll();
   }
 
   mobileQuery.addEventListener('change', applyMobileRoute);
