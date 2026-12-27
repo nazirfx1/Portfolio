@@ -1502,7 +1502,7 @@ h3 {
 
 .about-photo-wrap {
   position: relative;
-  width: min(430px, 100%);
+  width: min(390px, 100%);
 }
 
 .about-photo {

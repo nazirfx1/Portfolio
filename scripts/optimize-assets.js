@@ -19,6 +19,14 @@ async function main() {
     .webp({ quality: 84, alphaQuality: 92, effort: 6 })
     .toFile(path.join(img, 'profile-1024.webp'));
 
+  const aboutSection = path.join(src, 'about-section.png');
+  if (fs.existsSync(aboutSection)) {
+    await sharp(aboutSection)
+      .resize({ width: 900, withoutEnlargement: true })
+      .webp({ quality: 88, alphaQuality: 92, effort: 6 })
+      .toFile(path.join(img, 'about-portrait.webp'));
+  }
+
   const ogSvg = Buffer.from(`
     <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
       <rect width="1200" height="630" fill="#121826"/>
