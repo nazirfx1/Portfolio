@@ -238,3 +238,131 @@ module.exports = {
   visitorEmail,
   adminEmail,
 };
+
+/* ---------- Contact form ---------- */
+
+const CONTACT_FROM_EMAIL = 'Abdinasir Ismail <contact@nazirfx1.com>';
+
+// Titles must match the service-card headings in index.html exactly.
+const CONTACT_SERVICES = [
+  'Full-Stack & Backend Development',
+  'Web, Mobile & API Security',
+  'Penetration Testing & Ethical Hacking',
+  'Network Security & Infrastructure',
+  'Vulnerability Management & Remediation',
+  'Server Administration & Hardening',
+];
+
+const CONTACT_PROJECTS = [
+  { repo: 'HazarusGPT', title: 'HazarusGPT' },
+  { repo: 'HAZARUS', title: 'HAZARUS' },
+  { repo: 'AXI', title: 'AXI' },
+  { repo: 'Hargeisa-HR-Solution', title: 'Hargeisa HR Solution' },
+];
+
+function contactProjectTitle(repo) {
+  const found = CONTACT_PROJECTS.find((p) => p.repo === repo);
+  return found ? found.title : repo;
+}
+
+function validateContactPayload(body, projectRepos) {
+  const base = validatePayload(body);
+  const errors = { ...base.errors };
+  const data = {
+    ...base.data,
+    service: clean(body.service, 120),
+    project: clean(body.project, 120),
+    message: typeof body.message === 'string' ? body.message.replace(/\u0000/g, '').trim().slice(0, 1000) : '',
+  };
+
+  if (data.service && !CONTACT_SERVICES.includes(data.service)) {
+    errors.service = 'Please choose a valid service.';
+  }
+  const allowedProjects = projectRepos && projectRepos.size ? projectRepos : new Set(CONTACT_PROJECTS.map((p) => p.repo));
+  if (data.project && !allowedProjects.has(data.project)) {
+    errors.project = 'Please choose a valid project.';
+  }
+  if (data.message.length < 10) {
+    errors.message = 'Please enter a message with at least 10 characters.';
+  }
+
+  return { data, errors };
+}
+
+function contactAdminEmail(data, timestamp) {
+  const subject = `Website message from ${data.name}`;
+  const rows = [
+    detailRow('Full name', escapeHtml(data.name)),
+    detailRow('Company', data.company ? escapeHtml(data.company) : '<span style="color:#6b7a90;">—</span>'),
+    detailRow('Title', escapeHtml(data.title)),
+    detailRow('Email', escapeHtml(data.email)),
+    detailRow('Phone', escapeHtml(data.phone)),
+    detailRow('Service', data.service ? escapeHtml(data.service) : '<span style="color:#6b7a90;">—</span>'),
+    detailRow('Related project', data.project ? escapeHtml(contactProjectTitle(data.project)) : '<span style="color:#6b7a90;">—</span>'),
+    detailRow('Date &amp; time', escapeHtml(timestamp)),
+  ];
+  const bodyHtml = `
+<p style="margin:0 0 14px;">A visitor sent a message through the portfolio contact form.</p>
+${detailsTable(rows)}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 8px;">
+<tr><td style="padding:14px 16px;border:1px solid #243044;border-radius:12px;background-color:#0d1119;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#dbe4f0;white-space:pre-wrap;">${escapeHtml(data.message)}</td></tr>
+</table>
+<p style="margin:18px 0 0;color:#8fa3bf;font-size:13px;">Reply to this email to reach the visitor directly.</p>`;
+  const text = [
+    'A visitor sent a message through the portfolio contact form.',
+    '',
+    `Full name: ${data.name}`,
+    `Company: ${data.company || '—'}`,
+    `Title: ${data.title}`,
+    `Email: ${data.email}`,
+    `Phone: ${data.phone}`,
+    `Service: ${data.service || '—'}`,
+    `Related project: ${data.project ? contactProjectTitle(data.project) : '—'}`,
+    `Date & time: ${timestamp}`,
+    '',
+    'Message:',
+    data.message,
+    '',
+    'Reply to this email to reach the visitor directly.',
+  ].join('\n');
+  return { subject, html: emailShell(subject, `Message from ${data.name}`, bodyHtml), text };
+}
+
+function contactVisitorEmail(data) {
+  const subject = 'Your message to Abdinasir Ismail';
+  const summaryRows = [
+    data.service ? detailRow('Service', escapeHtml(data.service)) : '',
+    data.project ? detailRow('Project', escapeHtml(contactProjectTitle(data.project))) : '',
+  ].filter(Boolean);
+  const bodyHtml = `
+<p style="margin:0 0 14px;">Hi ${escapeHtml(data.name)},</p>
+<p style="margin:0 0 18px;">Thanks for reaching out — your message has arrived and I will get back to you soon.</p>
+${summaryRows.length ? detailsTable(summaryRows) : ''}
+<p style="margin:18px 0 14px;">You can also reach me directly:</p>
+<p style="margin:0;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:#a8b3c2;">
+Phone: <a href="tel:+252634052826" style="color:#3ee68a;text-decoration:none;">+252 63 4052826</a><br>
+Email: <a href="mailto:info@softlinksolution.org" style="color:#3ee68a;text-decoration:none;">info@softlinksolution.org</a><br>
+Web: <a href="${SITE_URL}" style="color:#3ee68a;text-decoration:none;">nazirfx1.com</a>
+</p>`;
+  const text = [
+    `Hi ${data.name},`,
+    '',
+    'Thanks for reaching out — your message has arrived and I will get back to you soon.',
+    '',
+    data.service ? `Service: ${data.service}` : null,
+    data.project ? `Project: ${contactProjectTitle(data.project)}` : null,
+    '',
+    'You can also reach me directly:',
+    'Phone: +252 63 4052826',
+    'Email: info@softlinksolution.org',
+    'Web: nazirfx1.com',
+  ].filter((l) => l !== null).join('\n');
+  return { subject, html: emailShell(subject, 'Your message has arrived.', bodyHtml), text };
+}
+
+module.exports.CONTACT_FROM_EMAIL = CONTACT_FROM_EMAIL;
+module.exports.CONTACT_SERVICES = CONTACT_SERVICES;
+module.exports.CONTACT_PROJECTS = CONTACT_PROJECTS;
+module.exports.validateContactPayload = validateContactPayload;
+module.exports.contactAdminEmail = contactAdminEmail;
+module.exports.contactVisitorEmail = contactVisitorEmail;

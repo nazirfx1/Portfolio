@@ -26,6 +26,21 @@
 
   const FIELD_IDS = ['cvName', 'cvCompany', 'cvTitle', 'cvEmail', 'cvPhone'];
 
+  const validators = {
+    name: (v) => (v.trim().length < 2 ? 'Please enter your full name.' : ''),
+    company: () => '',
+    title: (v) => (v.trim().length < 2 ? 'Please enter the job title.' : ''),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'),
+    phone: (v) => {
+      const digits = v.replace(/[\s\-().]/g, '');
+      return /^\+[1-9]\d{6,14}$/.test(digits) ? '' : 'Include the country code, e.g. +252 63 405 2826.';
+    },
+  };
+
+  if (window.FormKit) {
+    FormKit.enhanceFields(form, validators);
+  }
+
   function focusables() {
     return [...modal.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])')]
       .filter((el) => !el.classList.contains('cv-honeypot') && el.getClientRects().length > 0);
@@ -39,9 +54,14 @@
     statusEl.classList.toggle('is-error', Boolean(isError));
   }
 
-  function setFieldError(id, message) {
-    const input = document.getElementById(id);
-    const errorEl = modal.querySelector(`[data-error-for="${id}"]`);
+  function setFieldError(name, message) {
+    if (window.FormKit) {
+      FormKit.setFieldError(form, name, message);
+      return;
+    }
+    const field = form.querySelector(`.fx-field[data-name="${name}"]`);
+    const input = field?.querySelector('.fx-input') || form.elements.namedItem(name);
+    const errorEl = field?.querySelector('.fx-error');
     if (input) {
       input.classList.toggle('has-error', Boolean(message));
       if (message) {
@@ -56,11 +76,19 @@
   }
 
   function clearErrors() {
-    FIELD_IDS.forEach((id) => setFieldError(id, ''));
+    if (window.FormKit) {
+      FormKit.clearAll(form);
+    } else {
+      ['name', 'company', 'title', 'email', 'phone'].forEach((n) => setFieldError(n, ''));
+    }
     setStatus('', false);
   }
 
   function clientValidate() {
+    if (window.FormKit) {
+      const result = FormKit.validateAll(form, validators);
+      return { values: result.values, errors: result.errors, firstInvalid: result.firstInvalid };
+    }
     const values = {
       name: form.elements.namedItem('name')?.value.trim() || '',
       company: form.elements.namedItem('company')?.value.trim() || '',
@@ -69,11 +97,11 @@
       phone: form.elements.namedItem('phone')?.value.trim() || '',
     };
     const errors = {};
-    if (values.name.length < 2) errors.cvName = 'Please enter your full name.';
-    if (values.title.length < 2) errors.cvTitle = 'Please enter the job title.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.cvEmail = 'Please enter a valid email address.';
+    if (values.name.length < 2) errors.name = 'Please enter your full name.';
+    if (values.title.length < 2) errors.title = 'Please enter the job title.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = 'Please enter a valid email address.';
     const phoneDigits = values.phone.replace(/[\s\-().]/g, '');
-    if (!/^\+[1-9]\d{6,14}$/.test(phoneDigits)) errors.cvPhone = 'Include the country code, e.g. +252 63 405 2826.';
+    if (!/^\+[1-9]\d{6,14}$/.test(phoneDigits)) errors.phone = 'Include the country code, e.g. +252 63 405 2826.';
     return { values, errors };
   }
 
@@ -256,11 +284,11 @@
     }
 
     clearErrors();
-    const { values, errors } = clientValidate();
+    const { values, errors, firstInvalid } = clientValidate();
     if (Object.keys(errors).length) {
-      Object.entries(errors).forEach(([id, msg]) => setFieldError(id, msg));
-      const firstInvalid = FIELD_IDS.find((id) => errors[id]);
-      document.getElementById(firstInvalid)?.focus();
+      Object.entries(errors).forEach(([name, msg]) => setFieldError(name, msg));
+      const firstName = Object.keys(errors)[0];
+      (firstInvalid || form.elements.namedItem(firstName))?.focus?.();
       return;
     }
 
@@ -300,6 +328,9 @@
 
       if (response.ok && payload.ok) {
         form.reset();
+        if (window.FormKit) {
+          FormKit.clearAll(form);
+        }
         setStatus('CV sent. Check your inbox and spam folder.', false);
         resetTurnstile();
         window.setTimeout(() => closeModal(), 2200);
@@ -308,10 +339,7 @@
 
       if (payload.fields && typeof payload.fields === 'object') {
         Object.entries(payload.fields).forEach(([field, msg]) => {
-          const map = { name: 'cvName', company: 'cvCompany', title: 'cvTitle', email: 'cvEmail', phone: 'cvPhone' };
-          if (map[field]) {
-            setFieldError(map[field], msg);
-          }
+          setFieldError(field, msg);
         });
         setStatus('Please check the highlighted fields.', true);
       } else if (payload.error === 'rate') {

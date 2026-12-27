@@ -46,7 +46,7 @@ The design follows a dark cybersecurity visual system with a green accent, self-
 | Portfolio | Four public repositories with language filters, hover overlays, and live metadata. |
 | Education | Master's and Bachelor's degree cards with coursework. |
 | Languages | Animated circular meters for Somali, English, Arabic, and Bengali. |
-| Contact | Validated form with Formspree placeholder and `mailto:` fallback. |
+| Contact | Validated form with service/project dropdowns; emails via `/api/contact` (Resend). On mobile it opens as a centred modal card. |
 
 ## Portfolio data
 
@@ -120,17 +120,16 @@ Verification output is written to `reports/`, which is ignored by Git.
 
 ## Contact form
 
-The form validates locally. Until a Formspree endpoint is configured, submitting opens a prefilled `mailto:` message to `nazirfxone@gmail.com`. It never shows a false "sent" state.
+The "Write a message" form collects name, company (optional), title, email, phone (with country code), service and related project (optional dropdowns built from the site's Services cards and Projects data), plus a required message (max 1000 characters). On mobile it opens in a centred modal card; on desktop it stays inline. Shared field/dropdown behaviour lives in `js/formkit.js` and submission in `js/contact-request.js`.
 
-To enable Formspree:
+Submitting posts JSON to `api/contact.js`, a Vercel serverless function that validates every field server-side (including that the service and project exist in the allowlists), checks the honeypot and Turnstile token, rate-limits per IP and per recipient email, then sends two branded Resend emails:
 
-1. Create a form at <https://formspree.io>.
-2. Open `js/main.js`.
-3. Replace the empty `FORMSPREE_ENDPOINT` value:
+- **Admin** (`info@softlinksolution.org`): all fields, timestamp and the message text; reply-to is the visitor's email. The request only counts as successful once Resend accepts this email.
+- **Visitor**: a confirmation with the selected service/project summary and Abdinasir's contact details — the message text is never echoed back; reply-to is `info@softlinksolution.org`. If this email fails the visitor still sees success and the failure is logged.
 
-```js
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
-```
+Sender is `Abdinasir Ismail <contact@nazirfx1.com>`; `nazirfx1.com` must be a verified Resend domain. Uses the same `RESEND_API_KEY` / `TURNSTILE_SECRET_KEY` env vars as the CV form. The Turnstile site key can be set via `window.CONTACT_TURNSTILE_SITE_KEY` (or reuse `window.CV_TURNSTILE_SITE_KEY`) before `js/contact-request.js` loads. Rate limits are per instance — see the CV section note.
+
+Run the API tests with `npm run test:contact-api` and the UI checks with `node scripts/test-contact-modal.js`.
 
 ## CV request form
 

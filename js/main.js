@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const FORMSPREE_ENDPOINT = ''; // TODO: replace with your Formspree endpoint, for example https://formspree.io/f/your-form-id
-
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const documentElement = document.documentElement;
   documentElement.classList.add('js-anim');
@@ -16,8 +14,6 @@
   const heroSection = document.getElementById('home');
   const timeline = document.getElementById('timeline');
   const timelineLine = document.querySelector('.timeline-line');
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
   const year = document.getElementById('year');
   const aboutReadMore = document.getElementById('aboutReadMore');
   const aboutBio = document.getElementById('aboutBio');
@@ -34,12 +30,6 @@
   const mobileDockSheet = document.getElementById('mobileDockSheet');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const mobileDrawerPanel = document.querySelector('.mobile-drawer-panel');
-  const contactSheetPanel = document.querySelector('.contact-sheet-panel');
-  const contactGrid = document.querySelector('.contact-grid');
-  const contactSheet = document.getElementById('contactSheet');
-  const contactSheetBody = document.getElementById('contactSheetBody');
-  const contactWriteButton = document.querySelector('.contact-write');
-  const messageCount = document.getElementById('messageCount');
   const mobileQuery = window.matchMedia('(max-width: 767px)');
   let mobileChromeLastY = 0;
   let portfolioLoadStarted = false;
@@ -118,7 +108,6 @@
     if (event.key === 'Escape') {
       setNavOpen(false);
       closeMobileOverlays();
-      closeContactSheet();
     }
   });
 
@@ -628,148 +617,6 @@
     loadPortfolioProjects();
   }
 
-  function setFieldError(input, message = '') {
-    const field = input.closest('.form-field');
-    const error = field?.querySelector('.field-error');
-    field?.classList.toggle('has-error', Boolean(message));
-    input.setAttribute('aria-invalid', message ? 'true' : 'false');
-    if (error) {
-      error.textContent = message;
-    }
-  }
-
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  function validateForm() {
-    const fields = {
-      name: contactForm?.elements.namedItem('name'),
-      email: contactForm?.elements.namedItem('email'),
-      message: contactForm?.elements.namedItem('message'),
-    };
-    let firstInvalid = null;
-
-    if (!fields.name || !fields.email || !fields.message) {
-      return null;
-    }
-
-    const name = fields.name.value.trim();
-    const email = fields.email.value.trim();
-    const message = fields.message.value.trim();
-
-    if (name.length < 2) {
-      setFieldError(fields.name, 'Please enter your name.');
-      firstInvalid = firstInvalid || fields.name;
-    } else {
-      setFieldError(fields.name);
-    }
-
-    if (!isValidEmail(email)) {
-      setFieldError(fields.email, 'Please enter a valid email address.');
-      firstInvalid = firstInvalid || fields.email;
-    } else {
-      setFieldError(fields.email);
-    }
-
-    if (message.length < 10) {
-      setFieldError(fields.message, 'Please enter a message with at least 10 characters.');
-      firstInvalid = firstInvalid || fields.message;
-    } else {
-      setFieldError(fields.message);
-    }
-
-    return { fields, firstInvalid, values: { name, email, message } };
-  }
-
-  contactForm?.querySelectorAll('input, textarea').forEach((input) => {
-    input.addEventListener('input', () => {
-      setFieldError(input);
-      input.closest('.form-field')?.classList.toggle('is-filled', input.value.trim().length > 0);
-      if (input.name === 'message') {
-        updateMessageCount();
-      }
-    });
-  });
-
-  contactForm?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    const result = validateForm();
-    if (!result) {
-      return;
-    }
-
-    if (result.firstInvalid) {
-      result.firstInvalid.focus();
-      return;
-    }
-
-    const { name, email, message } = result.values;
-    const submitButton = contactForm.querySelector('.btn-submit');
-
-    function setSubmitState(state) {
-      if (!submitButton) {
-        return;
-      }
-      submitButton.disabled = state !== 'idle';
-      submitButton.classList.toggle('is-sending', state === 'sending');
-      submitButton.classList.toggle('is-sent', state === 'sent');
-      const icon = submitButton.querySelector('svg');
-      const textNode = [...submitButton.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-      if (state === 'sending') {
-        submitButton.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Sending…</span>';
-      } else if (state === 'sent') {
-        submitButton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" href="#icon-check"></use></svg><span>Message sent</span>';
-      } else {
-        submitButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" href="#icon-send"></use></svg> Send Message';
-      }
-    }
-
-    setSubmitState('sending');
-
-    if (!FORMSPREE_ENDPOINT) {
-      const subject = encodeURIComponent(`Portfolio message from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      window.location.href = `mailto:nazirfxone@gmail.com?subject=${subject}&body=${body}`;
-      formStatus.textContent = 'Opening your email client with your message.';
-      formStatus.classList.remove('is-error');
-      setSubmitState('sent');
-      window.setTimeout(() => setSubmitState('idle'), 2600);
-      return;
-    }
-
-    formStatus.textContent = 'Sending message...';
-    formStatus.classList.remove('is-error');
-
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ name, email, message }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Formspree responded with ${response.status}`);
-      }
-
-      contactForm.reset();
-      syncFloatingLabels();
-      updateMessageCount();
-      formStatus.textContent = 'Message sent. Thank you for reaching out.';
-      formStatus.classList.remove('is-error');
-      setSubmitState('sent');
-      window.setTimeout(() => setSubmitState('idle'), 2600);
-    } catch (error) {
-      formStatus.textContent = 'Message could not be sent. Please email nazirfxone@gmail.com directly.';
-      formStatus.classList.add('is-error');
-      setSubmitState('idle');
-    }
-  });
-
   const mobileRouteMap = {
     home: 'home',
     about: 'about',
@@ -856,8 +703,8 @@
     if (!mobileQuery.matches) {
       document.body.classList.remove('mobile-ui');
       closeMobileOverlays(false);
-      closeContactSheet(false);
-      syncMobileContactForm();
+      window.ContactModal?.close(false);
+      window.ContactModal?.sync();
       return;
     }
 
@@ -873,9 +720,9 @@
 
     closeMobileOverlays(false);
     if (route !== 'contact') {
-      closeContactSheet(false);
+      window.ContactModal?.close(false);
     }
-    syncMobileContactForm();
+    window.ContactModal?.sync();
 
     window.scrollTo(0, 0);
     syncMobileAccordions();
@@ -955,156 +802,6 @@
         cards[0].classList.add('is-open');
         updateMobileAccordionState(cards[0]);
       }
-    });
-  }
-
-  function syncFloatingLabels() {
-    contactForm?.querySelectorAll('.form-field').forEach((field) => {
-      const input = field.querySelector('input, textarea');
-      field.classList.toggle('is-filled', Boolean(input && input.value.trim().length));
-    });
-  }
-
-  function updateMessageCount() {
-    const message = contactForm?.elements.namedItem('message');
-    if (messageCount && message) {
-      messageCount.textContent = `${message.value.length} / ${message.maxLength > 0 ? message.maxLength : 1000}`;
-    }
-  }
-
-  function syncMobileContactForm() {
-    if (!contactForm || !contactGrid) {
-      return;
-    }
-
-    const message = contactForm.elements.namedItem('message');
-
-    if (mobileQuery.matches) {
-      contactForm.classList.remove('reveal');
-      contactForm.classList.add('contact-form-sheet');
-      if (contactSheetBody && contactForm.parentElement !== contactSheetBody) {
-        contactSheetBody.appendChild(contactForm);
-      }
-      if (message) {
-        message.maxLength = 1000;
-      }
-    } else {
-      if (contactForm.parentElement !== contactGrid) {
-        const info = contactGrid.querySelector('.contact-info');
-        contactGrid.insertBefore(contactForm, info ? info.nextSibling : null);
-      }
-      contactForm.classList.remove('contact-form-sheet');
-      contactForm.classList.add('reveal');
-      if (message) {
-        message.removeAttribute('maxlength');
-      }
-    }
-
-    syncFloatingLabels();
-    updateMessageCount();
-  }
-
-  function contactSheetFocusables() {
-    if (!contactSheet) {
-      return [];
-    }
-    return [...contactSheet.querySelectorAll('a[href], button, input, textarea, select, [tabindex]')]
-      .filter((element) => !element.disabled && element.getAttribute('tabindex') !== '-1' && element.getClientRects().length);
-  }
-
-  function openContactSheet() {
-    if (!mobileQuery.matches || !contactSheet || !contactForm) {
-      return;
-    }
-
-    syncMobileContactForm();
-    contactSheet.hidden = false;
-    requestAnimationFrame(() => {
-      contactSheet.classList.add('is-open');
-      requestAnimationFrame(() => {
-        contactSheet.classList.add('is-shown');
-        contactSheetPanel?.classList.add('is-shown');
-      });
-    });
-    document.body.classList.add('contact-sheet-open');
-
-    window.setTimeout(() => {
-      const firstInput = contactSheet.querySelector('.form-field input, .form-field textarea');
-      (firstInput || contactSheetFocusables()[0])?.focus();
-    }, 320);
-  }
-
-  function closeContactSheet(restoreFocus = true) {
-    if (!contactSheet || contactSheet.hidden) {
-      return;
-    }
-
-    contactSheet.classList.remove('is-open');
-    contactSheet.classList.remove('is-shown');
-    contactSheetPanel?.classList.remove('is-shown');
-    document.body.classList.remove('contact-sheet-open');
-    window.setTimeout(() => {
-      contactSheet.hidden = true;
-    }, reduceMotion ? 0 : 310);
-
-    if (restoreFocus) {
-      contactWriteButton?.focus();
-    }
-  }
-
-  function initContactSheet() {
-    if (!contactSheet) {
-      return;
-    }
-
-    contactWriteButton?.addEventListener('click', openContactSheet);
-
-    contactSheet.addEventListener('click', (event) => {
-      if (event.target.closest('[data-sheet-close]')) {
-        closeContactSheet();
-      }
-    });
-
-    contactSheet.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeContactSheet();
-        return;
-      }
-      if (event.key !== 'Tab') {
-        return;
-      }
-      const focusables = contactSheetFocusables();
-      if (!focusables.length) {
-        event.preventDefault();
-        return;
-      }
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (!contactSheet.contains(document.activeElement)) {
-        event.preventDefault();
-        first.focus();
-      } else if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-
-    const dragHandle = contactSheet.querySelector('[data-sheet-drag]');
-    let dragStartY = 0;
-    dragHandle?.addEventListener('pointerdown', (event) => {
-      dragStartY = event.clientY;
-    });
-    dragHandle?.addEventListener('pointerup', (event) => {
-      if (event.clientY - dragStartY > 60) {
-        closeContactSheet();
-      }
-    });
-    dragHandle?.addEventListener('pointercancel', () => {
-      dragStartY = 0;
     });
   }
 
@@ -1349,20 +1046,6 @@
     onClose: () => closeDockSheet(),
   });
 
-  attachPanelSwipe(contactSheetPanel, {
-    axis: 'y',
-    threshold: 90,
-    transform: (d) => `translateY(${d}px)`,
-    canStart: (event) => {
-      const fields = contactSheetBody?.querySelector('.sheet-fields');
-      if (fields && fields.scrollTop > 0) {
-        return false;
-      }
-      return !event.target.closest('input, textarea, select, button, a');
-    },
-    onClose: () => closeContactSheet(),
-  });
-
   document.addEventListener('keydown', (event) => {
     const drawerIsOpen = mobileDrawer?.classList.contains('is-open');
     const dockSheetIsOpen = mobileDockSheet?.classList.contains('is-open');
@@ -1406,9 +1089,8 @@
   function initMobileUi() {
     bindMobileAccordions();
     initMobileChrome();
-    initContactSheet();
     initContactCopyButtons();
-    syncMobileContactForm();
+    window.ContactModal?.sync();
     applyMobileRoute();
     onMobileChromeScroll();
   }
