@@ -105,7 +105,55 @@ async function verifyTurnstile(token, ip) {
 
 /* ---------- Email templates ---------- */
 
-function emailShell(title, preheader, bodyHtml) {
+const EMAIL_BG = '#F4F6F8';
+const EMAIL_INK = '#111827';
+const EMAIL_MUTED = '#4B5563';
+const EMAIL_LINE = '#E5E7EB';
+const EMAIL_GREEN = '#15803D';
+const EMAIL_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const JOB_TITLE = 'Full-Stack Software & Cybersecurity Engineer';
+const ADMIN_TZ = 'Africa/Mogadishu';
+
+function emailButton(href, label) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="border-radius:10px;background-color:${EMAIL_GREEN};">
+<a href="${href}" style="display:inline-block;padding:12px 22px;font-family:${EMAIL_FONT};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;">${escapeHtml(label)}</a>
+</td></tr></table>`;
+}
+
+function emailButtons(buttons) {
+  const cells = buttons
+    .map((b) => `<td style="padding-right:10px;">${emailButton(b.href, b.label)}</td>`)
+    .join('');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 4px;"><tr>${cells}</tr></table>`;
+}
+
+function emailSignature() {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;"><tr>
+<td style="border-left:3px solid ${EMAIL_GREEN};padding-left:12px;">
+<div style="font-family:${EMAIL_FONT};font-size:14px;font-weight:700;color:${EMAIL_INK};">Abdinasir Ismail</div>
+<div style="font-family:${EMAIL_FONT};font-size:13px;color:${EMAIL_MUTED};margin-top:1px;">${JOB_TITLE}</div>
+<div style="font-family:${EMAIL_FONT};font-size:13px;line-height:1.8;margin-top:4px;">
+<a href="tel:+252634052826" style="color:${EMAIL_GREEN};text-decoration:none;">+252 63 4052826</a> &nbsp;&middot;&nbsp;
+<a href="mailto:info@softlinksolution.org" style="color:${EMAIL_GREEN};text-decoration:none;">info@softlinksolution.org</a> &nbsp;&middot;&nbsp;
+<a href="${SITE_URL}" style="color:${EMAIL_GREEN};text-decoration:none;">nazirfx1.com</a>
+</div>
+</td></tr></table>`;
+}
+
+function emailFooter(automated) {
+  const inner = automated
+    ? 'Automated notification from the <a href="' + SITE_URL + '" style="color:' + EMAIL_MUTED + ';">nazirfx1.com</a> portfolio.'
+    : 'Abdinasir Ismail &middot; ' + JOB_TITLE + '<br>' +
+      '<a href="tel:+252634052826" style="color:' + EMAIL_GREEN + ';text-decoration:none;">+252 63 4052826</a> &middot; ' +
+      '<a href="mailto:info@softlinksolution.org" style="color:' + EMAIL_GREEN + ';text-decoration:none;">info@softlinksolution.org</a> &middot; ' +
+      '<a href="' + SITE_URL + '" style="color:' + EMAIL_GREEN + ';text-decoration:none;">nazirfx1.com</a>';
+  return `<tr><td class="em-pad" style="padding:18px 32px;border-top:1px solid ${EMAIL_LINE};font-family:${EMAIL_FONT};font-size:12px;line-height:1.6;color:#9CA3AF;">
+${inner}
+</td></tr>`;
+}
+
+function emailShell({ title, preheader, bodyHtml, automated = false }) {
   return `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -113,34 +161,29 @@ function emailShell(title, preheader, bodyHtml) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>${escapeHtml(title)}</title>
+<style>@media only screen and (max-width:480px){.em-pad{padding-left:20px!important;padding-right:20px!important;}}</style>
 </head>
-<body style="margin:0;padding:0;background-color:#0d1119;">
+<body style="margin:0;padding:0;background-color:${EMAIL_BG};">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${escapeHtml(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#0d1119;">
-<tr><td align="center" style="padding:32px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#121826;border:1px solid #243044;border-radius:16px;overflow:hidden;">
-<tr><td style="padding:28px 28px 8px;">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="width:44px;height:44px;border:1px solid rgba(62,230,138,0.45);border-radius:10px;background-color:rgba(34,197,94,0.08);text-align:center;vertical-align:middle;">
-<img src="${LOGO_URL}" width="26" height="26" alt="" style="display:block;margin:0 auto;border:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${EMAIL_BG};">
+<tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#ffffff;border:1px solid ${EMAIL_LINE};border-radius:12px;">
+<tr><td style="height:4px;line-height:4px;font-size:0;background-color:${EMAIL_GREEN};border-radius:12px 12px 0 0;">&nbsp;</td></tr>
+<tr><td class="em-pad" style="padding:24px 32px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="width:44px;height:44px;">
+<img src="${LOGO_URL}" width="44" height="44" alt="Abdinasir Ismail logo" style="display:block;border:0;border-radius:10px;">
 </td>
-<td style="padding-left:12px;">
-<div style="font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;color:#ffffff;letter-spacing:0.2px;">Abdinasir Ismail</div>
-<div style="font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:11px;color:#3ee68a;letter-spacing:1.5px;text-transform:uppercase;">Portfolio</div>
+<td style="padding-left:12px;vertical-align:middle;">
+<div style="font-family:${EMAIL_FONT};font-size:16px;font-weight:700;color:${EMAIL_INK};line-height:1.3;">Abdinasir Ismail</div>
+<div style="font-family:${EMAIL_FONT};font-size:13px;color:${EMAIL_MUTED};line-height:1.4;">${JOB_TITLE}</div>
 </td>
 </tr></table>
 </td></tr>
-<tr><td style="padding:16px 28px 8px;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#ffffff;line-height:1.35;">
-${escapeHtml(title)}
-</td></tr>
-<tr><td style="padding:4px 28px 28px;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#a8b3c2;">
+<tr><td class="em-pad" style="padding:20px 32px 32px;font-family:${EMAIL_FONT};font-size:16px;line-height:1.6;color:${EMAIL_INK};">
 ${bodyHtml}
 </td></tr>
-<tr><td style="padding:18px 28px;border-top:1px solid #243044;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a90;">
-Abdinasir Ismail &middot; Full-Stack Software &amp; Cybersecurity Engineer<br>
-<a href="${SITE_URL}" style="color:#3ee68a;text-decoration:none;">nazirfx1.com</a> &middot;
-<a href="mailto:info@softlinksolution.org" style="color:#3ee68a;text-decoration:none;">info@softlinksolution.org</a>
-</td></tr>
+${emailFooter(automated)}
 </table>
 </td></tr>
 </table>
@@ -150,53 +193,52 @@ Abdinasir Ismail &middot; Full-Stack Software &amp; Cybersecurity Engineer<br>
 
 function detailRow(label, valueHtml) {
   return `<tr>
-<td style="padding:10px 0;border-bottom:1px solid #243044;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:13px;color:#8fa3bf;width:110px;vertical-align:top;">${escapeHtml(label)}</td>
-<td style="padding:10px 0;border-bottom:1px solid #243044;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;color:#ffffff;">${valueHtml}</td>
+<td style="padding:9px 0;border-bottom:1px solid ${EMAIL_LINE};font-family:${EMAIL_FONT};font-size:13px;color:${EMAIL_MUTED};width:120px;vertical-align:top;">${escapeHtml(label)}</td>
+<td style="padding:9px 0;border-bottom:1px solid ${EMAIL_LINE};font-family:${EMAIL_FONT};font-size:15px;color:${EMAIL_INK};">${valueHtml}</td>
 </tr>`;
 }
 
 function detailsTable(rows) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 8px;">${rows.join('')}</table>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0 8px;">${rows.join('')}</table>`;
 }
 
-function visitorEmail(data) {
-  const subject = 'Your CV from Abdinasir Ismail';
-  const bodyHtml = `
-<p style="margin:0 0 14px;">Hi ${escapeHtml(data.name)},</p>
-<p style="margin:0 0 18px;">Thanks for your interest. As requested, my CV is attached to this email as a PDF.</p>
-${detailsTable([
-    detailRow('Name', escapeHtml(data.name)),
-    data.company ? detailRow('Company', escapeHtml(data.company)) : '',
-    detailRow('Title', escapeHtml(data.title)),
-    detailRow('Email', escapeHtml(data.email)),
-    detailRow('Phone', escapeHtml(data.phone)),
-  ].filter(Boolean))}
-<p style="margin:18px 0 0;">If anything looks off or you need another format, just reply to this email.</p>
-<p style="margin:14px 0 0;color:#8fa3bf;font-size:13px;">— Abdinasir</p>`;
-  const text = [
-    `Hi ${data.name},`,
-    '',
-    'Thanks for your interest. As requested, my CV is attached to this email as a PDF (Abdinasir-Ismail-CV.pdf).',
-    '',
-    `Name: ${data.name}`,
-    data.company ? `Company: ${data.company}` : null,
-    `Title: ${data.title}`,
-    `Email: ${data.email}`,
-    `Phone: ${data.phone}`,
-    '',
-    'If anything looks off or you need another format, just reply to this email.',
-    '',
-    '— Abdinasir',
-    'Abdinasir Ismail · nazirfx1.com · info@softlinksolution.org',
-  ].filter((l) => l !== null).join('\n');
-  return { subject, html: emailShell(subject, 'Your CV from Abdinasir Ismail is attached.', bodyHtml), text };
+function formatAdminWhen(timestamp) {
+  try {
+    const when = new Intl.DateTimeFormat('en-GB', {
+      timeZone: ADMIN_TZ,
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date(timestamp));
+    return `${when} &middot; ${ADMIN_TZ}`;
+  } catch {
+    return escapeHtml(timestamp);
+  }
+}
+
+function adminBadge(label, timestamp) {
+  return `<div style="margin-bottom:16px;">
+<span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#E7F4EC;color:${EMAIL_GREEN};font-family:${EMAIL_FONT};font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">${escapeHtml(label)}</span>
+<div style="font-family:${EMAIL_FONT};font-size:13px;color:${EMAIL_MUTED};margin-top:6px;">${formatAdminWhen(timestamp)}</div>
+</div>`;
+}
+
+function adminSenderBlock(data) {
+  const subtitle = [data.title, data.company].filter(Boolean).join(' \u00b7 ');
+  return `<div style="margin-bottom:4px;">
+<div style="font-family:${EMAIL_FONT};font-size:19px;font-weight:700;color:${EMAIL_INK};line-height:1.3;">${escapeHtml(data.name)}</div>
+${subtitle ? `<div style="font-family:${EMAIL_FONT};font-size:14px;color:${EMAIL_MUTED};margin-top:2px;">${escapeHtml(subtitle)}</div>` : ''}
+</div>`;
 }
 
 function adminMetaRows(meta) {
   if (!meta) {
     return { rows: [], lines: [] };
   }
-  const dash = '<span style="color:#6b7a90;">—</span>';
+  const dash = '<span style="color:#9CA3AF;">&mdash;</span>';
   return {
     rows: [
       detailRow('IP address', meta.ip ? escapeHtml(meta.ip) : dash),
@@ -209,40 +251,92 @@ function adminMetaRows(meta) {
   };
 }
 
+function formatBytes(bytes) {
+  if (!bytes || bytes <= 0) {
+    return '';
+  }
+  if (bytes < 1024 * 1024) {
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function visitorEmail(data, attachment) {
+  const subject = 'Your CV from Abdinasir Ismail';
+  const fileName = attachment?.filename || CV_FILENAME;
+  const sizeLabel = formatBytes(attachment?.size);
+  const attachmentBox = `
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0;">
+<tr><td style="padding:14px 16px;border:1px solid ${EMAIL_LINE};border-radius:12px;background-color:#ffffff;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="width:40px;height:40px;border-radius:9px;background-color:#E7F4EC;text-align:center;vertical-align:middle;font-family:${EMAIL_FONT};font-size:11px;font-weight:700;color:${EMAIL_GREEN};letter-spacing:0.5px;">PDF</td>
+<td style="padding-left:12px;vertical-align:middle;">
+<div style="font-family:${EMAIL_FONT};font-size:14px;font-weight:600;color:${EMAIL_INK};">${escapeHtml(fileName)}</div>
+<div style="font-family:${EMAIL_FONT};font-size:13px;color:${EMAIL_MUTED};margin-top:1px;">PDF document${sizeLabel ? ` &middot; ${escapeHtml(sizeLabel)}` : ''} &middot; attached to this email</div>
+</td>
+</tr></table>
+</td></tr></table>`;
+  const bodyHtml = `
+<p style="margin:0 0 12px;">Hi ${escapeHtml(data.name)},</p>
+<p style="margin:0;">Thanks for your interest — as requested, my CV is attached to this email as a PDF.</p>
+${attachmentBox}
+${emailButtons([{ href: SITE_URL, label: 'View my portfolio' }])}
+${emailSignature()}`;
+  const text = [
+    `Hi ${data.name},`,
+    '',
+    'Thanks for your interest — as requested, my CV is attached to this email as a PDF.',
+    '',
+    `Attachment: ${fileName}${sizeLabel ? ` (${sizeLabel})` : ''}`,
+    `Portfolio: ${SITE_URL}`,
+    '',
+    'Abdinasir Ismail',
+    JOB_TITLE,
+    'Phone: +252 63 4052826',
+    'Email: info@softlinksolution.org',
+    'Web: nazirfx1.com',
+  ].join('\n');
+  return { subject, html: emailShell({ title: subject, preheader: 'Your CV from Abdinasir Ismail is attached.', bodyHtml }), text };
+}
+
 function adminEmail(data, visitorAccepted, timestamp, meta) {
   const subject = `CV request: ${data.name}${data.company ? ` (${data.company})` : ''}`;
   const status = visitorAccepted
-    ? '<span style="color:#3ee68a;">accepted</span>'
-    : '<span style="color:#f87171;">FAILED &mdash; visitor was shown an error</span>';
+    ? '<span style="color:' + EMAIL_GREEN + ';font-weight:600;">accepted</span>'
+    : '<span style="color:#DC2626;font-weight:600;">FAILED &mdash; visitor was shown an error</span>';
   const extra = adminMetaRows(meta);
   const bodyHtml = `
-<p style="margin:0 0 14px;">A visitor requested your CV through the portfolio site.</p>
+${adminBadge('CV request', timestamp)}
+${adminSenderBlock(data)}
+${emailButtons([
+    { href: `mailto:${data.email}`, label: 'Reply by email' },
+    { href: 'tel:+252634052826', label: 'Call' },
+  ])}
 ${detailsTable([
     detailRow('Full name', escapeHtml(data.name)),
-    detailRow('Company', data.company ? escapeHtml(data.company) : '<span style="color:#6b7a90;">—</span>'),
+    detailRow('Company', data.company ? escapeHtml(data.company) : '<span style="color:#9CA3AF;">&mdash;</span>'),
     detailRow('Title', escapeHtml(data.title)),
     detailRow('Email', escapeHtml(data.email)),
     detailRow('Phone', escapeHtml(data.phone)),
-    detailRow('Date &amp; time', escapeHtml(timestamp)),
     ...extra.rows,
     detailRow('CV email status', status),
-  ])}
-<p style="margin:18px 0 0;color:#8fa3bf;font-size:13px;">Reply to this email to reach the visitor directly.</p>`;
+  ])}`;
   const text = [
-    'A visitor requested your CV through the portfolio site.',
+    'CV REQUEST',
+    formatAdminWhen(timestamp).replace(/ &middot; /g, ' · '),
     '',
-    `Full name: ${data.name}`,
-    `Company: ${data.company || '—'}`,
+    `Name: ${data.name}`,
     `Title: ${data.title}`,
+    data.company ? `Company: ${data.company}` : null,
+    '',
     `Email: ${data.email}`,
     `Phone: ${data.phone}`,
-    `Date & time: ${timestamp}`,
     ...extra.lines,
     `CV email status: ${visitorAccepted ? 'accepted' : 'FAILED — visitor was shown an error'}`,
     '',
-    'Reply to this email to reach the visitor directly.',
-  ].join('\n');
-  return { subject, html: emailShell(subject, `CV request from ${data.name}`, bodyHtml), text };
+    `Reply: mailto:${data.email}`,
+  ].filter((l) => l !== null).join('\n');
+  return { subject, html: emailShell({ title: subject, preheader: `New CV request — ${data.name}`, bodyHtml, automated: true }), text };
 }
 
 module.exports = {
@@ -314,41 +408,43 @@ function contactAdminEmail(data, timestamp, meta) {
   const extra = adminMetaRows(meta);
   const rows = [
     detailRow('Full name', escapeHtml(data.name)),
-    detailRow('Company', data.company ? escapeHtml(data.company) : '<span style="color:#6b7a90;">—</span>'),
+    detailRow('Company', data.company ? escapeHtml(data.company) : '<span style="color:#9CA3AF;">&mdash;</span>'),
     detailRow('Title', escapeHtml(data.title)),
     detailRow('Email', escapeHtml(data.email)),
     detailRow('Phone', escapeHtml(data.phone)),
-    detailRow('Service', data.service ? escapeHtml(data.service) : '<span style="color:#6b7a90;">—</span>'),
-    detailRow('Related project', data.project ? escapeHtml(contactProjectTitle(data.project)) : '<span style="color:#6b7a90;">—</span>'),
-    detailRow('Date &amp; time', escapeHtml(timestamp)),
+    detailRow('Service', data.service ? escapeHtml(data.service) : '<span style="color:#9CA3AF;">&mdash;</span>'),
+    detailRow('Related project', data.project ? escapeHtml(contactProjectTitle(data.project)) : '<span style="color:#9CA3AF;">&mdash;</span>'),
     ...extra.rows,
   ];
   const bodyHtml = `
-<p style="margin:0 0 14px;">A visitor sent a message through the portfolio contact form.</p>
+${adminBadge('New message', timestamp)}
+${adminSenderBlock(data)}
+${emailButtons([
+    { href: `mailto:${data.email}`, label: 'Reply by email' },
+    { href: 'tel:+252634052826', label: 'Call' },
+  ])}
 ${detailsTable(rows)}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 8px;">
-<tr><td style="padding:14px 16px;border:1px solid #243044;border-radius:12px;background-color:#0d1119;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#dbe4f0;white-space:pre-wrap;">${escapeHtml(data.message)}</td></tr>
-</table>
-<p style="margin:18px 0 0;color:#8fa3bf;font-size:13px;">Reply to this email to reach the visitor directly.</p>`;
+<div style="margin:18px 0 4px;padding:14px 16px;border:1px solid ${EMAIL_LINE};border-radius:12px;background-color:#F9FAFB;font-family:${EMAIL_FONT};font-size:15px;line-height:1.6;color:${EMAIL_INK};white-space:pre-wrap;">${escapeHtml(data.message)}</div>`;
   const text = [
-    'A visitor sent a message through the portfolio contact form.',
+    'NEW MESSAGE',
+    formatAdminWhen(timestamp).replace(/ &middot; /g, ' · '),
     '',
-    `Full name: ${data.name}`,
-    `Company: ${data.company || '—'}`,
+    `Name: ${data.name}`,
     `Title: ${data.title}`,
+    data.company ? `Company: ${data.company}` : null,
+    '',
     `Email: ${data.email}`,
     `Phone: ${data.phone}`,
     `Service: ${data.service || '—'}`,
     `Related project: ${data.project ? contactProjectTitle(data.project) : '—'}`,
-    `Date & time: ${timestamp}`,
     ...extra.lines,
     '',
     'Message:',
     data.message,
     '',
-    'Reply to this email to reach the visitor directly.',
-  ].join('\n');
-  return { subject, html: emailShell(subject, `Message from ${data.name}`, bodyHtml), text };
+    `Reply: mailto:${data.email}`,
+  ].filter((l) => l !== null).join('\n');
+  return { subject, html: emailShell({ title: subject, preheader: `New message — ${data.service || 'General inquiry'}`, bodyHtml, automated: true }), text };
 }
 
 function contactVisitorEmail(data) {
@@ -357,30 +453,35 @@ function contactVisitorEmail(data) {
     data.service ? detailRow('Service', escapeHtml(data.service)) : '',
     data.project ? detailRow('Project', escapeHtml(contactProjectTitle(data.project))) : '',
   ].filter(Boolean);
+  const summaryBox = summaryRows.length
+    ? `<div style="margin:18px 0;padding:2px 16px;border:1px solid ${EMAIL_LINE};border-radius:12px;background-color:#ffffff;">
+${detailsTable(summaryRows)}
+</div>`
+    : '';
   const bodyHtml = `
-<p style="margin:0 0 14px;">Hi ${escapeHtml(data.name)},</p>
-<p style="margin:0 0 18px;">Thanks for reaching out — your message has arrived and I will get back to you soon.</p>
-${summaryRows.length ? detailsTable(summaryRows) : ''}
-<p style="margin:18px 0 14px;">You can also reach me directly:</p>
-<p style="margin:0;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:#a8b3c2;">
-Phone: <a href="tel:+252634052826" style="color:#3ee68a;text-decoration:none;">+252 63 4052826</a><br>
-Email: <a href="mailto:info@softlinksolution.org" style="color:#3ee68a;text-decoration:none;">info@softlinksolution.org</a><br>
-Web: <a href="${SITE_URL}" style="color:#3ee68a;text-decoration:none;">nazirfx1.com</a>
-</p>`;
+<p style="margin:0 0 12px;">Hi ${escapeHtml(data.name)},</p>
+<p style="margin:0;">Thanks for reaching out — your message has arrived loud and clear.</p>
+${summaryBox}
+<p style="margin:22px 0 0;font-size:14px;color:${EMAIL_MUTED};"><strong style="color:${EMAIL_INK};">What happens next</strong><br>I read every message personally and will reply from my work email with next steps.</p>
+${emailSignature()}`;
   const text = [
     `Hi ${data.name},`,
     '',
-    'Thanks for reaching out — your message has arrived and I will get back to you soon.',
+    'Thanks for reaching out — your message has arrived loud and clear.',
     '',
     data.service ? `Service: ${data.service}` : null,
     data.project ? `Project: ${contactProjectTitle(data.project)}` : null,
     '',
-    'You can also reach me directly:',
+    'What happens next',
+    'I read every message personally and will reply from my work email with next steps.',
+    '',
+    'Abdinasir Ismail',
+    JOB_TITLE,
     'Phone: +252 63 4052826',
     'Email: info@softlinksolution.org',
     'Web: nazirfx1.com',
   ].filter((l) => l !== null).join('\n');
-  return { subject, html: emailShell(subject, 'Your message has arrived.', bodyHtml), text };
+  return { subject, html: emailShell({ title: subject, preheader: 'Your message has arrived — Abdinasir Ismail', bodyHtml }), text };
 }
 
 module.exports.CONTACT_FROM_EMAIL = CONTACT_FROM_EMAIL;

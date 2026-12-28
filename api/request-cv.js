@@ -153,7 +153,7 @@ async function handler(req, res) {
   const timestamp = new Date().toISOString();
 
   // Email 1 — to the visitor. Must succeed for the request to count.
-  const visitor = visitorEmail(data);
+  const visitor = visitorEmail(data, { filename: CV_FILENAME, size: cv.length });
   const visitorResult = await resend.emails.send({
     from: FROM_EMAIL,
     to: [data.email],
