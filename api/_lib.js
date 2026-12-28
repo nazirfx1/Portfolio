@@ -192,11 +192,29 @@ ${detailsTable([
   return { subject, html: emailShell(subject, 'Your CV from Abdinasir Ismail is attached.', bodyHtml), text };
 }
 
-function adminEmail(data, visitorAccepted, timestamp) {
+function adminMetaRows(meta) {
+  if (!meta) {
+    return { rows: [], lines: [] };
+  }
+  const dash = '<span style="color:#6b7a90;">—</span>';
+  return {
+    rows: [
+      detailRow('IP address', meta.ip ? escapeHtml(meta.ip) : dash),
+      detailRow('Country', meta.country ? escapeHtml(meta.country) : dash),
+    ],
+    lines: [
+      `IP address: ${meta.ip || '—'}`,
+      `Country: ${meta.country || '—'}`,
+    ],
+  };
+}
+
+function adminEmail(data, visitorAccepted, timestamp, meta) {
   const subject = `CV request: ${data.name}${data.company ? ` (${data.company})` : ''}`;
   const status = visitorAccepted
     ? '<span style="color:#3ee68a;">accepted</span>'
     : '<span style="color:#f87171;">FAILED &mdash; visitor was shown an error</span>';
+  const extra = adminMetaRows(meta);
   const bodyHtml = `
 <p style="margin:0 0 14px;">A visitor requested your CV through the portfolio site.</p>
 ${detailsTable([
@@ -206,6 +224,7 @@ ${detailsTable([
     detailRow('Email', escapeHtml(data.email)),
     detailRow('Phone', escapeHtml(data.phone)),
     detailRow('Date &amp; time', escapeHtml(timestamp)),
+    ...extra.rows,
     detailRow('CV email status', status),
   ])}
 <p style="margin:18px 0 0;color:#8fa3bf;font-size:13px;">Reply to this email to reach the visitor directly.</p>`;
@@ -218,6 +237,7 @@ ${detailsTable([
     `Email: ${data.email}`,
     `Phone: ${data.phone}`,
     `Date & time: ${timestamp}`,
+    ...extra.lines,
     `CV email status: ${visitorAccepted ? 'accepted' : 'FAILED — visitor was shown an error'}`,
     '',
     'Reply to this email to reach the visitor directly.',
@@ -289,8 +309,9 @@ function validateContactPayload(body, projectRepos) {
   return { data, errors };
 }
 
-function contactAdminEmail(data, timestamp) {
+function contactAdminEmail(data, timestamp, meta) {
   const subject = `Website message from ${data.name}`;
+  const extra = adminMetaRows(meta);
   const rows = [
     detailRow('Full name', escapeHtml(data.name)),
     detailRow('Company', data.company ? escapeHtml(data.company) : '<span style="color:#6b7a90;">—</span>'),
@@ -300,6 +321,7 @@ function contactAdminEmail(data, timestamp) {
     detailRow('Service', data.service ? escapeHtml(data.service) : '<span style="color:#6b7a90;">—</span>'),
     detailRow('Related project', data.project ? escapeHtml(contactProjectTitle(data.project)) : '<span style="color:#6b7a90;">—</span>'),
     detailRow('Date &amp; time', escapeHtml(timestamp)),
+    ...extra.rows,
   ];
   const bodyHtml = `
 <p style="margin:0 0 14px;">A visitor sent a message through the portfolio contact form.</p>
@@ -319,6 +341,7 @@ ${detailsTable(rows)}
     `Service: ${data.service || '—'}`,
     `Related project: ${data.project ? contactProjectTitle(data.project) : '—'}`,
     `Date & time: ${timestamp}`,
+    ...extra.lines,
     '',
     'Message:',
     data.message,

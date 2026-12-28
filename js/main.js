@@ -475,35 +475,9 @@
       link.href = data.html_url;
     });
 
-    const liveLinks = [...card.querySelectorAll('.project-overlay-actions a')]
-      .filter((link) => !link.href.includes('github.com'));
-    liveLinks.forEach((link) => link.remove());
-
-    if (data.homepage) {
-      const actions = card.querySelector('.project-overlay-actions');
-      if (actions && !actions.querySelector('a[href*="softlinksolution.org"], a[href*="nazirfx1.com"]')) {
-        const link = document.createElement('a');
-        link.href = data.homepage;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'Live site';
-        actions.appendChild(link);
-      }
-    }
-
     const mobileRepoLink = card.querySelector('.project-mobile-links a[data-link="repo"]');
     if (mobileRepoLink) {
       mobileRepoLink.href = data.html_url;
-    }
-
-    const mobileHomeLink = card.querySelector('.project-mobile-links a[data-link="home"]');
-    if (mobileHomeLink) {
-      if (data.homepage) {
-        mobileHomeLink.href = data.homepage;
-        mobileHomeLink.hidden = false;
-      } else {
-        mobileHomeLink.hidden = true;
-      }
     }
   }
 
