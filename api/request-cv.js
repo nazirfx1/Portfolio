@@ -70,11 +70,22 @@ function readBody(req) {
 }
 
 function clientIp(req) {
+  // x-vercel-forwarded-for is set by Vercel to the real client IP and cannot
+  // be spoofed; plain x-forwarded-for may contain client-supplied entries.
+  const vercelIp = req.headers['x-vercel-forwarded-for'];
+  if (typeof vercelIp === 'string' && vercelIp.trim()) {
+    return vercelIp.split(',')[0].trim();
+  }
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim()) {
-    return forwarded.split(',')[0].trim();
+    return forwarded.split(',').pop().trim();
   }
   return req.headers['x-real-ip'] || (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function visitorMeta(req) {
+  const country = String(req.headers['x-vercel-ip-country'] || '').trim().toUpperCase();
+  return { ip: clientIp(req), country };
 }
 
 function send(res, status, payload) {
@@ -160,7 +171,7 @@ async function handler(req, res) {
 
   // Email 2 — to the owner. Failure is logged but never blocks the visitor.
   try {
-    const admin = adminEmail(data, true, timestamp);
+    const admin = adminEmail(data, true, timestamp, visitorMeta(req));
     const adminResult = await resend.emails.send({
       from: FROM_EMAIL,
       to: [ADMIN_EMAIL],
